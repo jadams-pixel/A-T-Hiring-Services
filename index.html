@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&T — Hiring Services | Making Every Occasion Effortlessly Beautiful</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F5F0E8',
+            oatmeal: '#E8DED0',
+            sand: '#D5C5B2',
+            taupe: '#A89583',
+            espresso: '#49382F',
+            charcoal: '#34312E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(73, 56, 47, 0.08)',
+            subtle: '0 4px 20px -2px rgba(73, 56, 47, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --ivory: #F5F0E8;
+      --oatmeal: #E8DED0;
+      --sand: #D5C5B2;
+      --taupe: #A89583;
+      --espresso: #49382F;
+      --charcoal: #34312E;
+    }
+
+    html, body {
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Homepage cinematic hero video */
+    .hero-video-section {
+      isolation: isolate;
+      min-height: 680px;
+      background: #34312E;
+    }
+    .hero-video-fallback,
+    .hero-video,
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-video-fallback {
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-video {
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-video-overlay {
+      background:
+        linear-gradient(90deg, rgba(24, 21, 19, 0.78) 0%, rgba(24, 21, 19, 0.58) 48%, rgba(24, 21, 19, 0.24) 100%),
+        linear-gradient(0deg, rgba(24, 21, 19, 0.42) 0%, rgba(24, 21, 19, 0.04) 55%, rgba(24, 21, 19, 0.22) 100%);
+    }
+    @media (max-width: 640px) {
+      .hero-video-section {
+        min-height: 700px;
+      }
+      .hero-video-overlay {
+        background:
+          linear-gradient(90deg, rgba(24, 21, 19, 0.72), rgba(24, 21, 19, 0.54)),
+          linear-gradient(0deg, rgba(24, 21, 19, 0.38), rgba(24, 21, 19, 0.16));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video {
+        display: none;
+      }
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-invoice-area, #printable-invoice-area * { visibility: visible !important; }
+      #printable-invoice-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #34312E !important;
+        padding: 24px !important;
+        z-index: 99999 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal selection:bg-espresso selection:text-ivory">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    const atSupabaseConfigured = Boolean(
+      window.supabase && window.supabase.createClient &&
+      window.AT_SUPABASE_URL &&
+      window.AT_SUPABASE_ANON_KEY &&
+      window.AT_SUPABASE_URL.startsWith('https://') &&
+      !window.AT_SUPABASE_URL.includes('YOUR_PROJECT_REF') &&
+      !window.AT_SUPABASE_ANON_KEY.includes('YOUR_')
+    );
+
+    const atSupabase = atSupabaseConfigured
+      ? window.supabase.createClient(window.AT_SUPABASE_URL, window.AT_SUPABASE_ANON_KEY)
+      : null;
+
+    // South Africa local date (Africa/Johannesburg, UTC+2) in YYYY-MM-DD format
+    function getSouthAfricaTodayISO() {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Johannesburg',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    }
+
+    function isValidNonPastSADate(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '').trim())) return false;
+      return dateStr >= getSouthAfricaTodayISO();
+    }
+
+    // Normalize South African phone/WhatsApp inputs with default +27 and prevent duplicate +27
+    function formatZAWhatsAppInput(rawValue) {
+      let cleaned = String(rawValue || '').replace(/[^\d+]/g, '');
+      if (cleaned.startsWith('+27+27')) cleaned = cleaned.replace(/^\+27\+27/, '+27');
+      if (cleaned.startsWith('0027')) cleaned = '+27' + cleaned.slice(4);
+      if (cleaned.startsWith('+27')) {
+        const rest = cleaned.slice(3).replace(/\D/g, '').replace(/^0+/, '');
+        return '+27 ' + rest;
+      }
+      if (cleaned.startsWith('27') && cleaned.length > 4) {
+        const rest = cleaned.slice(2).replace(/\D/g, '').replace(/^0+/, '');
+        return '+27 ' + rest;
+      }
+      const digitsOnly = cleaned.replace(/\D/g, '').replace(/^0+/, '');
+      return '+27 ' + digitsOnly;
+    }
+
+    function toWhatsAppInternationalDigits(formattedZA) {
+      const digits = String(formattedZA || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('27')) return digits;
+      return '27' + digits.replace(/^0+/, '');
+    }
+
+    function toWaMeHref(rawPhone, prefillText = '') {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      const intl = digits.startsWith('27') ? digits : '27' + digits.replace(/^0+/, '');
+      const query = prefillText ? `?text=${encodeURIComponent(prefillText)}` : '';
+      return `https://wa.me/${intl}${query}`;
+    }
+
+    async function submitPublicRequest(kind, payload) {
+      if (!atSupabase) return { cloud: false };
+      const { data, error } = await atSupabase.functions.invoke('submit-public-request', {
+        body: { kind, payload }
+      });
+      if (error) throw new Error(error.message || 'Could not submit request to the secure server.');
+      if (data?.error) throw new Error(data.error);
+      return { cloud: true, data };
+    }
+
+    // Session-isolated cart storage key (never shared across logged-in/out accounts or exposed as a shared DB)
+    const CART_SESSION_KEY = 'at_hiring_cart_session_v2';
+    const EVENT_DATE_SESSION_KEY = 'at_hiring_event_date_session_v2';
+
+    const INITIAL_RUNNER_COLOURS = ['Gold', 'Red', 'White', 'Beige', 'Black', 'Silver'];
+
+    // All 20 products mapped to ./product-images/<filename>
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'prod-1',
+        name: 'Table Runners',
+        category: 'Table Linen',
+        description: 'Flowing, finely woven luxury table runners crafted to drape gracefully across banquet and intimate dining tables. Available in curated signature tones or custom colour requests.',
+        price: null,
+        totalStock: 120,
+        status: 'available',
+        hasColourOption: true,
+        hasSpecOption: false,
+        specPlaceholder: '',
+        image: './product-images/table-runners.jpg'
+      },
+      {
+        id: 'prod-2',
+        name: 'White Table Cloths',
+        category: 'Table Linen',
+        description: 'Crisp, heavy-weight ivory-white damask and cotton-blend tablecloths pressed to perfection for luminous, timeless tablescapes.',
+        price: null,
+        totalStock: 85,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/white-table-cloths.jpg'
+      },
+      {
+        id: 'prod-3',
+        name: 'Black Table Cloths',
+        category: 'Table Linen',
+        description: 'Deep matte charcoal-black luxury table linens offering dramatic evening contrast and modern editorial elegance.',
+        price: null,
+        totalStock: 70,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/black-table-cloths.jpg'
+      },
+      {
+        id: 'prod-4',
+        name: 'Wine Glasses',
+        category: 'Glassware',
+        description: 'Slender-stemmed crystal-clear wine goblets balanced for refined red and white wine service at formal receptions.',
+        price: null,
+        totalStock: 240,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/wine-glasses.jpg'
+      },
+      {
+        id: 'prod-5',
+        name: 'Champagne Glasses',
+        category: 'Glassware',
+        description: 'Tall, graceful crystal flutes designed to elevate celebratory toasts and welcome drink towers.',
+        price: null,
+        totalStock: 220,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/champagne-glasses.jpg'
+      },
+      {
+        id: 'prod-6',
+        name: 'Hiball Glasses',
+        category: 'Glassware',
+        description: 'Minimalist weighted highball tumblers ideal for botanical cocktails, sparkling water, and refreshment stations.',
+        price: null,
+        totalStock: 200,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/hiball-glasses.jpg'
+      },
+      {
+        id: 'prod-7',
+        name: 'Dessert Bowls',
+        category: 'Tableware',
+        description: 'Delicate footed and coupe porcelain dessert bowls tailored for plated patisserie, sorbets, and petit fours.',
+        price: null,
+        totalStock: 180,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/dessert-bowls.jpg'
+      },
+      {
+        id: 'prod-8',
+        name: 'Spoons',
+        category: 'Tableware',
+        description: 'Polished stainless-steel dessert and soup spoons with clean ergonomic silhouettes.',
+        price: null,
+        totalStock: 300,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/spoons.jpg'
+      },
+      {
+        id: 'prod-9',
+        name: 'Forks',
+        category: 'Tableware',
+        description: 'Balanced, mirror-finished dining forks crafted to complement fine porcelain place settings.',
+        price: null,
+        totalStock: 300,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/forks.jpg'
+      },
+      {
+        id: 'prod-10',
+        name: 'Knives',
+        category: 'Tableware',
+        description: 'Sleek, precision-weighted table knives offering effortless poise for multi-course plated dining.',
+        price: null,
+        totalStock: 300,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/knives.jpg'
+      },
+      {
+        id: 'prod-11',
+        name: 'Dinner Plates',
+        category: 'Tableware',
+        description: 'Generously proportioned warm-white porcelain dinner plates with a subtle organic rim.',
+        price: null,
+        totalStock: 250,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/dinner-plates.jpg'
+      },
+      {
+        id: 'prod-12',
+        name: 'Side Plates',
+        category: 'Tableware',
+        description: 'Refined artisan side and bread plates matching our signature porcelain dinnerware suite.',
+        price: null,
+        totalStock: 250,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/side-plates.jpg'
+      },
+      {
+        id: 'prod-13',
+        name: 'Urn (for water)',
+        category: 'Event Equipment & Décor',
+        description: 'High-capacity brushed stainless thermal water urn for seamless tea, coffee, and hospitality beverage service.',
+        price: null,
+        totalStock: 12,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/urn-for-water.jpg'
+      },
+      {
+        id: 'prod-14',
+        name: 'Ice Buckets',
+        category: 'Event Equipment & Décor',
+        description: 'Sculptural double-walled table ice buckets and champagne chillers keeping vintages crisp throughout service.',
+        price: null,
+        totalStock: 35,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/ice-buckets.jpg'
+      },
+      {
+        id: 'prod-15',
+        name: 'Jugs',
+        category: 'Event Equipment & Décor',
+        description: 'Crystal-clear glass water and infusion pitchers with graceful pouring spouts for guest tables.',
+        price: null,
+        totalStock: 60,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/jugs.jpg'
+      },
+      {
+        id: 'prod-16',
+        name: 'Backdrop',
+        category: 'Event Equipment & Décor',
+        description: 'Architectural ceremony and photo-moment backdrop frame, adaptable for linen draping, florals, or minimalist panel styling.',
+        price: null,
+        totalStock: 10,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: true,
+        specPlaceholder: 'Specify draping fabric, floral styling, or setup notes...',
+        image: './product-images/backdrop.jpg'
+      },
+      {
+        id: 'prod-17',
+        name: 'Arch',
+        category: 'Event Equipment & Décor',
+        description: 'Statement ceremonial arch crafted for floral installations, vows, and grand entrance framing.',
+        price: null,
+        totalStock: 8,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: true,
+        specPlaceholder: 'Specify arch shape (round/squared), floral/drape notes...',
+        image: './product-images/arch.jpg'
+      },
+      {
+        id: 'prod-18',
+        name: 'Plinths',
+        category: 'Event Equipment & Décor',
+        description: 'Architectural plinths and display points for elevated floral arrangements, signage, or welcome installations.',
+        price: null,
+        totalStock: 24,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/plinths.jpg'
+      },
+      {
+        id: 'prod-19',
+        name: 'Cake Stand',
+        category: 'Event Equipment & Décor',
+        description: 'Elevated pedestal cake stand designed to showcase tiered celebration cakes with editorial poise.',
+        price: null,
+        totalStock: 15,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/cake-stand.jpg'
+      },
+      {
+        id: 'prod-20',
+        name: 'Silver Candle Holders',
+        category: 'Event Equipment & Décor',
+        description: 'Slender tapered silver candle holders that cast a warm, intimate candlelight glow across evening tables.',
+        price: null,
+        totalStock: 90,
+        status: 'available',
+        hasColourOption: false,
+        hasSpecOption: false,
+        image: './product-images/silver-candle-holders.jpg'
+      }
+    ];
+
+    const INITIAL_CMS = {
+      announcement: 'Now accepting bookings for weddings, private dinners & milestone celebrations.',
+      heroHeadline: 'A&T — Hiring Services',
+      heroSubheadline: 'A home-owned business bringing your special occasions to life.',
+      heroDescription: 'Thoughtfully selected event essentials for weddings, celebrations, private gatherings and special occasions. Browse our collection, build your order and let us take care of the details.',
+      slogan: 'A&T — Hiring Services. Making every occasion effortlessly beautiful.',
+      aboutTitle: 'Curated Calm, Timeless Gatherings',
+      aboutParagraph1: 'At A&T — Hiring Services, we believe the atmosphere of a celebration lives in its tactile details—the gentle drape of pressed linen, the clarity of fine glassware catching candlelight, and the quiet harmony of a thoughtfully composed table. Built on family values and an appreciation for warm minimalism, we bring personal care and effortless hospitality to every event. Our curated rental collection equips hosts, planners, and couples with refined essentials designed to elevate your gathering without visual clutter.',
+      aboutParagraph2: 'Every piece is carefully inspected and prepared before your event so you can focus on hosting with ease.',
+      aboutImage: './product-images/event-landscape.jpg',
+      orderingGuidanceMessage: 'Thank you for choosing A&T — Hiring Services. Please review your selected items, event date, and venue details carefully before submitting. Any total displayed prior to confirmation is an estimate only—your final total (including any applicable delivery or additional service charges) will be confirmed once availability is checked and your booking is approved. Submitting an order or quotation request does not constitute a confirmed booking until approved by A&T — Hiring Services. Have a question before ordering? Reach out to us directly on WhatsApp.',
+      whatsappNumber1: '078 553 0459',
+      whatsappNumber2: '081 498 9310',
+      contactEmail: 'bookings@athiringservices.co.za',
+      contactLocation: 'Cape Town & Surrounds, South Africa',
+      paymentInstructions: 'Bank: First National Bank (FNB) | Account Name: A&T Hiring Services | Account No: 62890123456 | Branch Code: 250655 | Reference: Your Invoice Number. A 50% booking deposit secures your event date upon booking approval.',
+      rentalTerms: '1. All rental items remain the property of A&T — Hiring Services.\n2. Bookings are only confirmed after owner approval.\n3. Missing, broken, or irreparably stained items will be billed at replacement value.\n4. Linen should be shaken free of debris and kept dry prior to collection or return.'
+    };
+
+    const INITIAL_DELIVERY_SETTINGS = {
+      deliveryToVenueFee: 0,
+      deliveryFromVenueFee: 0,
+      freeDropOffLabel: 'Drop-off (Free)',
+      freeCollectionLabel: 'Collection (Free)'
+    };
+
+    const ORDER_STATUSES = [
+      'Pending Confirmation',
+      'Confirmed',
+      'Invoice Sent',
+      'Paid',
+      'Completed',
+      'Cancelled'
+    ];
+
+    // Only approved/confirmed bookings reserve stock on a date
+    const CONFIRMED_BOOKING_STATUSES = ['Confirmed', 'Invoice Sent', 'Paid'];
+
+    function generateId(prefix = 'ID') {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const stamp = new Date().getFullYear();
+      return `${prefix}-${stamp}-${rand}`;
+    }
+
+    function formatCurrency(amount, symbol = 'R') {
+      if (amount === null || amount === undefined || isNaN(amount)) {
+        return 'Price TBD';
+      }
+      return `${symbol} ${Number(amount).toLocaleString('en-ZA', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`;
+    }
+
+    function getFallbackSVG(title = 'A&T Hiring') {
+      const encoded = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <rect width="800" height="600" fill="#E8DED0"/>
+          <rect x="32" y="32" width="736" height="536" fill="none" stroke="#D5C5B2" stroke-width="1.5"/>
+          <text x="400" y="290" font-family="Georgia, serif" font-size="28" fill="#49382F" text-anchor="middle">${title}</text>
+          <text x="400" y="330" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#A89583" text-anchor="middle">A&amp;T — HIRING SERVICES</text>
+        </svg>`
+      );
+      return `data:image/svg+xml;charset=UTF-8,${encoded}`;
+    }
+
+    function calculateDateAvailableStock(product, eventDate, orders, blockedDates = []) {
+      if (!product) return 0;
+      if (product.status === 'unavailable' || product.status === 'out_of_stock') return 0;
+      if (eventDate && blockedDates.includes(eventDate)) return 0;
+      const baseStock = Number(product.totalStock) || 0;
+      if (!eventDate) return baseStock;
+
+      let reservedForDate = 0;
+      orders.forEach((ord) => {
+        if (ord.eventDate === eventDate && CONFIRMED_BOOKING_STATUSES.includes(ord.status)) {
+          (ord.items || []).forEach((item) => {
+            if (item.productId === product.id) {
+              reservedForDate += Number(item.quantity) || 0;
+            }
+          });
+        }
+      });
+
+      return Math.max(0, baseStock - reservedForDate);
+    }
+
+    const IconBag = ({ className = 'w-5 h-5' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+      </svg>
+    );
+
+    const IconCalendar = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+      </svg>
+    );
+
+    const IconCheck = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+      </svg>
+    );
+
+    const IconClose = ({ className = 'w-5 h-5' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    );
+
+    const IconMenu = ({ className = 'w-6 h-6' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    );
+
+    const IconLock = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+      </svg>
+    );
+
+    const IconPrinter = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
+      </svg>
+    );
+
+    const IconSearch = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+      </svg>
+    );
+
+    function BrandedInvoiceView({ order, cms, currencySymbol = 'R', onClose }) {
+      if (!order) return null;
+      const isProvisional = !CONFIRMED_BOOKING_STATUSES.includes(order.status) && order.status !== 'Completed';
+      const docTitle = isProvisional ? 'ESTIMATED / PROVISIONAL INVOICE' : 'CONFIRMED RENTAL INVOICE';
+
+      const pricedSubtotal = (order.items || []).reduce((acc, item) => {
+        if (item.unitPrice !== null && item.unitPrice !== undefined) {
+          return acc + Number(item.unitPrice) * Number(item.quantity);
+        }
+        return acc;
+      }, 0);
+
+      const hasUnpricedItems = (order.items || []).some(
+        (item) => item.unitPrice === null || item.unitPrice === undefined
+      );
+
+      const deliveryCharge = Number(order.additionalCharges || 0);
+      const grandTotal = pricedSubtotal + deliveryCharge;
+
+      return (
+        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-white text-charcoal w-full max-w-3xl rounded-2xl shadow-2xl border border-sand overflow-hidden my-auto">
+            <div className="no-print bg-oatmeal/70 px-6 py-4 border-b border-sand flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs uppercase tracking-widest font-medium text-espresso">
+                {order.invoiceNumber}
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso text-ivory text-xs uppercase tracking-wider font-medium hover:bg-charcoal transition"
+                >
+                  <IconPrinter />
+                  Download / Print PDF
+                </button>
+                {onClose && (
+                  <button
+                    onClick={onClose}
+                    className="p-2 rounded-full border border-sand text-charcoal hover:bg-sand/40 transition"
+                    aria-label="Close invoice"
+                  >
+                    <IconClose />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div id="printable-invoice-area" className="p-6 sm:p-10 bg-white text-charcoal space-y-8">
+              <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-b border-sand pb-6">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-taupe mb-1">Luxury Event Essentials</p>
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-espresso tracking-tight">
+                    A&T — Hiring Services
+                  </h2>
+                  <p className="text-xs text-taupe mt-1 italic">“{cms.slogan}”</p>
+                  <div className="mt-3 text-xs text-charcoal/80 space-y-0.5">
+                    <p>{cms.contactEmail}</p>
+                    <p>WhatsApp Enquiries: {cms.whatsappNumber1} / {cms.whatsappNumber2}</p>
+                    <p>{cms.contactLocation}</p>
+                  </div>
+                </div>
+
+                <div className="sm:text-right">
+                  <span className="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-widest font-semibold mb-2 bg-oatmeal text-espresso border border-sand">
+                    {docTitle}
+                  </span>
+                  <p className="text-sm font-medium text-charcoal">
+                    Invoice No: <span className="font-semibold text-espresso">{order.invoiceNumber}</span>
+                  </p>
+                  <p className="text-xs text-taupe">
+                    Issued: {new Date(order.createdAt).toLocaleDateString('en-ZA', { dateStyle: 'medium' })}
+                  </p>
+                  <p className="text-xs text-taupe mt-0.5">
+                    Status: <span className="font-medium text-charcoal">{order.status}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-ivory/60 p-5 rounded-xl border border-sand/70 text-xs">
+                <div className="space-y-1">
+                  <p className="uppercase tracking-widest text-[10px] text-taupe font-semibold">Client Details</p>
+                  <p className="text-sm font-semibold text-espresso">{order.customerName}</p>
+                  {order.companyName && <p className="text-charcoal/85">Company: {order.companyName}</p>}
+                  <p className="text-charcoal/85">{order.customerEmail}</p>
+                  <p className="text-charcoal/85">WhatsApp: {order.customerPhone}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="uppercase tracking-widest text-[10px] text-taupe font-semibold">Event & Venue</p>
+                  <p className="text-charcoal/90">
+                    <span className="text-taupe">Occasion:</span> {order.eventType}
+                    {order.eventType === 'Other' && order.otherEventType ? ` (${order.otherEventType})` : ''}
+                  </p>
+                  <p className="text-charcoal/90">
+                    <span className="text-taupe">Event Date:</span> <strong className="text-espresso">{order.eventDate}</strong>
+                  </p>
+                  <p className="text-charcoal/90">
+                    <span className="text-taupe">Venue:</span> {order.venueName || '—'} · {order.suburb}, {order.cityOrTown}
+                  </p>
+                  {order.venueDetails && (
+                    <p className="text-charcoal/90"><span className="text-taupe">Venue Notes:</span> {order.venueDetails}</p>
+                  )}
+                  <p className="text-charcoal/90">
+                    <span className="text-taupe">Logistics:</span> {order.fulfilmentMethod}
+                  </p>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-sand text-[10px] uppercase tracking-widest text-taupe">
+                      <th className="py-3 pr-4">Item</th>
+                      <th className="py-3 px-2">Options</th>
+                      <th className="py-3 px-2 text-center">Qty</th>
+                      <th className="py-3 px-2 text-right">Unit Price</th>
+                      <th className="py-3 pl-2 text-right">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-sand/50">
+                    {(order.items || []).map((item, idx) => {
+                      const hasPrice = item.unitPrice !== null && item.unitPrice !== undefined;
+                      const lineTotal = hasPrice ? Number(item.unitPrice) * Number(item.quantity) : null;
+                      return (
+                        <tr key={idx}>
+                          <td className="py-3.5 pr-4 font-medium text-charcoal">{item.name}</td>
+                          <td className="py-3.5 px-2 text-taupe">
+                            {item.selectedColour && <span>Colour: {item.selectedColour}</span>}
+                            {item.customSpec && <span>{item.customSpec}</span>}
+                            {!item.selectedColour && !item.customSpec && <span>Standard</span>}
+                          </td>
+                          <td className="py-3.5 px-2 text-center font-medium">{item.quantity}</td>
+                          <td className="py-3.5 px-2 text-right">
+                            {hasPrice ? formatCurrency(item.unitPrice, currencySymbol) : 'TBD'}
+                          </td>
+                          <td className="py-3.5 pl-2 text-right font-medium text-espresso">
+                            {hasPrice ? formatCurrency(lineTotal, currencySymbol) : 'TBD'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="flex flex-col sm:flex-row justify-between items-start gap-6 pt-4 border-t border-sand">
+                <div className="text-[11px] text-taupe max-w-md space-y-1.5">
+                  <p className="font-medium text-charcoal">
+                    This amount is an estimate and subject to final confirmation by A&T — Hiring Services once availability and booking details are approved.
+                  </p>
+                  {order.notes && (
+                    <p className="text-charcoal/80"><span className="font-medium">Client Notes:</span> {order.notes}</p>
+                  )}
+                </div>
+
+                <div className="w-full sm:w-72 space-y-2 text-xs bg-ivory/70 p-4 rounded-xl border border-sand">
+                  <div className="flex justify-between text-charcoal/80">
+                    <span>Items Subtotal:</span>
+                    <span>{formatCurrency(pricedSubtotal, currencySymbol)}</span>
+                  </div>
+                  <div className="flex justify-between text-charcoal/80">
+                    <span>Delivery / Additional Charges:</span>
+                    <span>{formatCurrency(deliveryCharge, currencySymbol)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm font-semibold text-espresso pt-2 border-t border-sand">
+                    <span>Estimated Total:</span>
+                    <span>
+                      {formatCurrency(grandTotal, currencySymbol)}
+                      {hasUnpricedItems ? ' + TBD' : ''}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-sand text-[11px] text-charcoal/80">
+                <div>
+                  <h4 className="font-serif text-base font-semibold text-espresso mb-1">Payment Instructions</h4>
+                  <p className="leading-relaxed whitespace-pre-line">{cms.paymentInstructions}</p>
+                </div>
+                <div>
+                  <h4 className="font-serif text-base font-semibold text-espresso mb-1">Rental Terms & Conditions</h4>
+                  <p className="leading-relaxed whitespace-pre-line">{cms.rentalTerms}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ProductCard({ product, runnerColours, availableStock, selectedEventDate, backdropDimensions, currencySymbol, onAddToOrder }) {
+      const [quantity, setQuantity] = useState(1);
+      const [selectedColour, setSelectedColour] = useState(runnerColours[0] || 'Gold');
+      const [customColour, setCustomColour] = useState('');
+      const [useCustomColour, setUseCustomColour] = useState(false);
+      const [customSpec, setCustomSpec] = useState('');
+      const [addedFeedback, setAddedFeedback] = useState(false);
+
+      const isOutOfStock = availableStock <= 0 || product.status !== 'available';
+      const hasPrice = product.price !== null && product.price !== undefined && product.price !== '';
+      const isBackdrop = product.id === 'prod-16' || product.name.toLowerCase() === 'backdrop';
+
+      useEffect(() => {
+        if (quantity > availableStock && availableStock > 0) {
+          setQuantity(availableStock);
+        } else if (availableStock > 0 && quantity < 1) {
+          setQuantity(1);
+        }
+      }, [availableStock]);
+
+      const handleAdd = () => {
+        if (isOutOfStock) return;
+        const safeQty = Math.min(Math.max(1, Number(quantity) || 1), availableStock);
+        const finalColour = product.hasColourOption
+          ? useCustomColour && customColour.trim()
+            ? `Custom: ${customColour.trim()}`
+            : selectedColour
+          : null;
+
+        onAddToOrder({
+          productId: product.id,
+          name: product.name,
+          category: product.category,
+          unitPrice: hasPrice ? Number(product.price) : null,
+          quantity: safeQty,
+          selectedColour: finalColour,
+          customSpec: product.hasSpecOption && customSpec.trim() ? customSpec.trim() : null,
+          image: product.image
+        });
+
+        setAddedFeedback(true);
+        setTimeout(() => setAddedFeedback(false), 1600);
+      };
+
+      return (
+        <article className="group bg-oatmeal/45 border border-sand/80 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-editorial hover:border-taupe/70">
+          <div>
+            <div className="relative aspect-[4/3] overflow-hidden bg-oatmeal">
+              <img
+                src={product.image}
+                alt={product.name}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = getFallbackSVG(product.name);
+                }}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute top-3 left-3">
+                <span className="px-3 py-1 rounded-full bg-ivory/90 backdrop-blur-sm text-[10px] uppercase tracking-widest text-espresso border border-sand/60">
+                  {product.category}
+                </span>
+              </div>
+              <div className="absolute bottom-3 right-3">
+                {isOutOfStock ? (
+                  <span className="px-3 py-1 rounded-full bg-charcoal/90 text-ivory text-[11px] font-medium">
+                    {product.status === 'unavailable' ? 'Unavailable' : 'Out of Stock'}
+                  </span>
+                ) : (
+                  <span className="px-3 py-1 rounded-full bg-ivory/95 backdrop-blur-sm text-espresso text-[11px] font-medium border border-sand">
+                    {availableStock} available {selectedEventDate ? `on ${selectedEventDate}` : 'in stock'}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-serif text-2xl font-medium text-espresso leading-snug">
+                  {product.name}
+                </h3>
+                <div className="text-right shrink-0">
+                  {hasPrice ? (
+                    <div>
+                      <span className="text-sm font-semibold text-espresso">
+                        {formatCurrency(product.price, currencySymbol)}
+                      </span>
+                      <span className="block text-[10px] text-taupe uppercase tracking-wider">per item</span>
+                    </div>
+                  ) : (
+                    <span className="inline-block px-2.5 py-1 rounded-lg bg-ivory border border-sand text-[11px] font-medium text-taupe">
+                      Price TBD
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                {product.description}
+              </p>
+
+              {isBackdrop && backdropDimensions && (
+                <div className="px-3 py-2 rounded-xl bg-ivory border border-sand text-xs text-espresso">
+                  <span className="uppercase tracking-wider text-[10px] text-taupe block">Backdrop Dimensions</span>
+                  <span className="font-medium">{backdropDimensions}</span>
+                </div>
+              )}
+
+              {product.hasColourOption && (
+                <div className="pt-2 space-y-2 border-t border-sand/50">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[11px] uppercase tracking-widest text-taupe font-medium">
+                      Select Runner Colour
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setUseCustomColour(!useCustomColour)}
+                      className="text-[11px] underline text-espresso hover:text-charcoal"
+                    >
+                      {useCustomColour ? 'Standard Colour' : '+ Custom Colour'}
+                    </button>
+                  </div>
+
+                  {!useCustomColour ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {runnerColours.map((col) => (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() => setSelectedColour(col)}
+                          className={`px-2.5 py-1 rounded-full text-xs transition border ${
+                            selectedColour === col
+                              ? 'bg-espresso text-ivory border-espresso'
+                              : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                          }`}
+                        >
+                          {col}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <input
+                      type="text"
+                      value={customColour}
+                      onChange={(e) => setCustomColour(e.target.value)}
+                      placeholder="Enter custom colour"
+                      className="w-full px-3 py-2 rounded-xl bg-ivory border border-sand text-xs text-charcoal focus:outline-none focus:border-espresso"
+                    />
+                  )}
+                </div>
+              )}
+
+              {product.hasSpecOption && (
+                <div className="pt-2 space-y-1.5 border-t border-sand/50">
+                  <label className="block text-[11px] uppercase tracking-widest text-taupe font-medium">
+                    Styling / Setup Notes
+                  </label>
+                  <input
+                    type="text"
+                    value={customSpec}
+                    onChange={(e) => setCustomSpec(e.target.value)}
+                    placeholder={product.specPlaceholder || 'Add setup preferences'}
+                    className="w-full px-3 py-2 rounded-xl bg-ivory border border-sand text-xs text-charcoal focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-center gap-3">
+            <div className="flex items-center border border-sand bg-ivory rounded-full px-2 py-1">
+              <button
+                type="button"
+                disabled={isOutOfStock || quantity <= 1}
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                className="w-7 h-7 flex items-center justify-center rounded-full text-espresso hover:bg-oatmeal disabled:opacity-40 transition"
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+              <input
+                type="number"
+                min="1"
+                max={availableStock || 1}
+                disabled={isOutOfStock}
+                value={isOutOfStock ? 0 : quantity}
+                onChange={(e) => {
+                  const val = parseInt(e.target.value, 10);
+                  if (isNaN(val)) setQuantity(1);
+                  else setQuantity(Math.min(Math.max(1, val), availableStock));
+                }}
+                className="w-11 text-center bg-transparent text-xs font-medium text-charcoal focus:outline-none"
+              />
+              <button
+                type="button"
+                disabled={isOutOfStock || quantity >= availableStock}
+                onClick={() => setQuantity((q) => Math.min(availableStock, q + 1))}
+                className="w-7 h-7 flex items-center justify-center rounded-full text-espresso hover:bg-oatmeal disabled:opacity-40 transition"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              disabled={isOutOfStock}
+              onClick={handleAdd}
+              className={`flex-1 py-2.5 px-4 rounded-full text-xs uppercase tracking-widest font-medium transition flex items-center justify-center gap-2 ${
+                isOutOfStock
+                  ? 'bg-sand/50 text-taupe cursor-not-allowed'
+                  : addedFeedback
+                  ? 'bg-charcoal text-ivory'
+                  : 'bg-espresso text-ivory hover:bg-charcoal shadow-subtle'
+              }`}
+            >
+              {isOutOfStock ? 'Unavailable' : addedFeedback ? <><IconCheck /> Added</> : 'Add to Order'}
+            </button>
+          </div>
+        </article>
+      );
+    }
+
+    function OrderBagDrawer({
+      isOpen,
+      onClose,
+      cart,
+      products,
+      orders,
+      blockedDates,
+      selectedEventDate,
+      deliverySettings,
+      currencySymbol,
+      onUpdateQty,
+      onRemoveItem,
+      onProceedToCheckout,
+      onBrowseCatalogue
+    }) {
+      if (!isOpen) return null;
+
+      const { itemsSubtotal, hasUnpriced } = useMemo(() => {
+        let sum = 0;
+        let unpriced = false;
+        cart.forEach((item) => {
+          const liveProd = products.find((p) => p.id === item.productId);
+          const effectivePrice = liveProd ? liveProd.price : item.unitPrice;
+          if (effectivePrice !== null && effectivePrice !== undefined && effectivePrice !== '') {
+            sum += Number(effectivePrice) * Number(item.quantity);
+          } else {
+            unpriced = true;
+          }
+        });
+        return { itemsSubtotal: sum, hasUnpriced: unpriced };
+      }, [cart, products]);
+
+      const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
+      const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
+
+      return (
+        <div className="fixed inset-0 z-50 flex justify-end bg-charcoal/50 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-ivory h-full shadow-2xl border-l border-sand flex flex-col justify-between animate-fade-up">
+            <div className="p-6 border-b border-sand flex items-center justify-between bg-oatmeal/40">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-taupe">Your Selection</p>
+                <h2 className="font-serif text-2xl font-semibold text-espresso">Order Builder</h2>
+              </div>
+              <button
+                onClick={onClose}
+                className="p-2 rounded-full border border-sand hover:bg-oatmeal transition"
+                aria-label="Close Order Bag"
+              >
+                <IconClose />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {selectedEventDate && (
+                <div className="px-3.5 py-2.5 rounded-xl bg-oatmeal/60 border border-sand text-xs flex items-center justify-between">
+                  <span className="text-taupe">Event Date:</span>
+                  <span className="font-medium text-espresso">{selectedEventDate}</span>
+                </div>
+              )}
+
+              {cart.length === 0 ? (
+                <div className="text-center py-16 space-y-4">
+                  <p className="font-serif text-2xl text-espresso">Your order bag is empty</p>
+                  <p className="text-xs text-taupe max-w-xs mx-auto leading-relaxed">
+                    Browse our curated table linens, glassware, tableware, and event décor to build your order.
+                  </p>
+                  <button
+                    onClick={() => { onClose(); onBrowseCatalogue(); }}
+                    className="px-6 py-2.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest hover:bg-charcoal transition"
+                  >
+                    Explore Collection
+                  </button>
+                </div>
+              ) : (
+                cart.map((item) => {
+                  const liveProd = products.find((p) => p.id === item.productId);
+                  const currentPrice = liveProd ? liveProd.price : item.unitPrice;
+                  const hasPrice = currentPrice !== null && currentPrice !== undefined && currentPrice !== '';
+                  const maxAvail = liveProd
+                    ? calculateDateAvailableStock(liveProd, selectedEventDate, orders, blockedDates)
+                    : 999;
+
+                  return (
+                    <div key={item.cartKey} className="p-4 rounded-2xl bg-oatmeal/40 border border-sand/80 flex gap-3.5 items-start">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getFallbackSVG(item.name); }}
+                        className="w-16 h-16 rounded-xl object-cover border border-sand/60 shrink-0"
+                      />
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-serif text-lg font-medium text-espresso truncate">{item.name}</h4>
+                          <button
+                            onClick={() => onRemoveItem(item.cartKey)}
+                            className="text-[11px] text-taupe hover:text-espresso underline shrink-0"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                        {item.selectedColour && <p className="text-xs text-taupe">Colour: {item.selectedColour}</p>}
+                        {item.customSpec && <p className="text-xs text-taupe truncate">Notes: {item.customSpec}</p>}
+
+                        <div className="flex items-center justify-between pt-2">
+                          <div className="flex items-center border border-sand bg-ivory rounded-full px-1.5 py-0.5">
+                            <button
+                              type="button"
+                              onClick={() => onUpdateQty(item.cartKey, item.quantity - 1)}
+                              className="w-6 h-6 text-xs text-espresso hover:bg-oatmeal rounded-full"
+                            >
+                              −
+                            </button>
+                            <span className="px-2.5 text-xs font-medium">{item.quantity}</span>
+                            <button
+                              type="button"
+                              disabled={item.quantity >= maxAvail}
+                              onClick={() => onUpdateQty(item.cartKey, item.quantity + 1)}
+                              className="w-6 h-6 text-xs text-espresso hover:bg-oatmeal rounded-full disabled:opacity-40"
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          <div className="text-right">
+                            {hasPrice ? (
+                              <>
+                                <p className="text-xs font-semibold text-espresso">
+                                  {formatCurrency(Number(currentPrice) * item.quantity, currencySymbol)}
+                                </p>
+                                <p className="text-[10px] text-taupe">
+                                  {formatCurrency(currentPrice, currencySymbol)} each
+                                </p>
+                              </>
+                            ) : (
+                              <span className="text-[11px] text-taupe font-medium">Price TBD</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {cart.length > 0 && (
+              <div className="p-6 border-t border-sand bg-oatmeal/50 space-y-4">
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex justify-between text-charcoal/80">
+                    <span>Items Subtotal:</span>
+                    <span>{formatCurrency(itemsSubtotal, currencySymbol)}{hasUnpriced ? ' + TBD' : ''}</span>
+                  </div>
+                  <div className="flex justify-between text-taupe text-[11px]">
+                    <span>Drop-off & Collection (Free options):</span>
+                    <span>Free</span>
+                  </div>
+                  <div className="flex justify-between text-taupe text-[11px]">
+                    <span>Delivery to Venue / Delivery from Venue:</span>
+                    <span>
+                      {deliveryToFee > 0 || deliveryFromFee > 0
+                        ? `Calculated at checkout (To: ${formatCurrency(deliveryToFee, currencySymbol)} / From: ${formatCurrency(deliveryFromFee, currencySymbol)})`
+                        : 'Set in checkout / admin'}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between pt-2 border-t border-sand">
+                    <span className="text-sm font-medium text-charcoal">Estimated Subtotal:</span>
+                    <span className="font-serif text-2xl font-semibold text-espresso">
+                      {formatCurrency(itemsSubtotal, currencySymbol)}{hasUnpriced ? ' + TBD' : ''}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-taupe leading-relaxed pt-1">
+                    Estimated total subject to final confirmation by A&T — Hiring Services once availability and any applicable delivery charges are reviewed.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => { onClose(); onProceedToCheckout(); }}
+                  className="w-full py-3 px-6 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal transition shadow-subtle"
+                >
+                  Proceed to Checkout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function CheckoutView({
+      cart,
+      products,
+      orders,
+      blockedDates,
+      selectedEventDate,
+      setSelectedEventDate,
+      deliverySettings,
+      cms,
+      currencySymbol = 'R',
+      onSubmitOrder,
+      onBackToCatalogue
+    }) {
+      const todaySA = getSouthAfricaTodayISO();
+
+      const [form, setForm] = useState({
+        customerName: '',
+        customerPhone: '+27 ',
+        customerEmail: '',
+        eventType: 'Wedding',
+        otherEventType: '',
+        eventDate: selectedEventDate && isValidNonPastSADate(selectedEventDate) ? selectedEventDate : '',
+        suburb: '',
+        cityOrTown: '',
+        venueName: '',
+        companyName: '',
+        venueDetails: '',
+        fulfilmentMethod: 'Drop-off (Free)',
+        invoicePreference: 'email', // 'email' | 'none'
+        notes: ''
+      });
+
+      const [errorMsg, setErrorMsg] = useState('');
+      const [submittedOrder, setSubmittedOrder] = useState(null);
+      const [showInvoiceModal, setShowInvoiceModal] = useState(false);
+
+      useEffect(() => {
+        if (selectedEventDate && isValidNonPastSADate(selectedEventDate) && !form.eventDate) {
+          setForm((prev) => ({ ...prev, eventDate: selectedEventDate }));
+        }
+      }, [selectedEventDate]);
+
+      const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
+      const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
+
+      const selectedDeliveryFee = useMemo(() => {
+        if (form.fulfilmentMethod === 'Delivery to Venue') return deliveryToFee;
+        if (form.fulfilmentMethod === 'Delivery from Venue') return deliveryFromFee;
+        if (form.fulfilmentMethod === 'Delivery to & from Venue') return deliveryToFee + deliveryFromFee;
+        return 0;
+      }, [form.fulfilmentMethod, deliveryToFee, deliveryFromFee]);
+
+      const stockAudit = useMemo(() => {
+        if (!form.eventDate) return [];
+        if (blockedDates.includes(form.eventDate)) {
+          return [{ name: 'All items', requested: 1, available: 0, blocked: true }];
+        }
+        const totalsByProduct = {};
+        cart.forEach((item) => {
+          totalsByProduct[item.productId] = (totalsByProduct[item.productId] || 0) + item.quantity;
+        });
+
+        const conflicts = [];
+        Object.entries(totalsByProduct).forEach(([prodId, requestedQty]) => {
+          const prod = products.find((p) => p.id === prodId);
+          if (!prod) return;
+          const avail = calculateDateAvailableStock(prod, form.eventDate, orders, blockedDates);
+          if (requestedQty > avail) {
+            conflicts.push({ name: prod.name, requested: requestedQty, available: avail, blocked: false });
+          }
+        });
+        return conflicts;
+      }, [cart, products, orders, blockedDates, form.eventDate]);
+
+      const { itemsSubtotal, hasUnpriced } = useMemo(() => {
+        let sum = 0;
+        let unpriced = false;
+        cart.forEach((item) => {
+          const prod = products.find((p) => p.id === item.productId);
+          const price = prod ? prod.price : item.unitPrice;
+          if (price !== null && price !== undefined && price !== '') {
+            sum += Number(price) * Number(item.quantity);
+          } else {
+            unpriced = true;
+          }
+        });
+        return { itemsSubtotal: sum, hasUnpriced: unpriced };
+      }, [cart, products]);
+
+      const estimatedTotal = itemsSubtotal + selectedDeliveryFee;
+
+      const handleConfirmOrder = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+
+        if (cart.length === 0) {
+          setErrorMsg('Your order bag is empty. Please add rental items before submitting.');
+          return;
+        }
+        if (!isValidNonPastSADate(form.eventDate)) {
+          setErrorMsg(`Please select a valid event date on or after ${todaySA} (South Africa time).`);
+          return;
+        }
+        if (form.eventType === 'Other' && !form.otherEventType.trim()) {
+          setErrorMsg('Please specify the type of event.');
+          return;
+        }
+        const normalizedWA = toWhatsAppInternationalDigits(form.customerPhone);
+        if (normalizedWA.length < 11) {
+          setErrorMsg('Please enter a valid South African WhatsApp contact number.');
+          return;
+        }
+        if (form.invoicePreference === 'email' && !form.customerEmail.trim()) {
+          setErrorMsg('Please provide your email address to receive your invoice.');
+          return;
+        }
+        if (!form.customerName.trim() || !form.suburb.trim() || !form.cityOrTown.trim()) {
+          setErrorMsg('Please complete your name, suburb, and town or city.');
+          return;
+        }
+        if (stockAudit.length > 0) {
+          setErrorMsg('Selected date or item quantities are not available. Please adjust your selection.');
+          return;
+        }
+
+        const snapshottedItems = cart.map((item) => {
+          const prod = products.find((p) => p.id === item.productId);
+          const unitPrice = prod && prod.price !== null && prod.price !== '' ? Number(prod.price) : null;
+          return {
+            productId: item.productId,
+            name: item.name,
+            selectedColour: item.selectedColour || null,
+            customSpec: item.customSpec || null,
+            quantity: Number(item.quantity),
+            unitPrice
+          };
+        });
+
+        const newOrder = {
+          id: generateId('ORD'),
+          invoiceNumber: generateId('AT-INV'),
+          createdAt: new Date().toISOString(),
+          status: 'Pending Confirmation', // Never confirmed until owner approves
+          customerName: form.customerName.trim(),
+          customerPhone: `+${normalizedWA}`,
+          customerEmail: form.customerEmail.trim(),
+          eventType: form.eventType,
+          otherEventType: form.eventType === 'Other' ? form.otherEventType.trim() : '',
+          eventDate: form.eventDate,
+          suburb: form.suburb.trim(),
+          cityOrTown: form.cityOrTown.trim(),
+          venueName: form.venueName.trim(),
+          companyName: form.companyName.trim(),
+          venueDetails: form.venueDetails.trim(),
+          eventLocation: `${form.venueName.trim() ? form.venueName.trim() + ', ' : ''}${form.suburb.trim()}, ${form.cityOrTown.trim()}`,
+          fulfilmentMethod: form.fulfilmentMethod,
+          additionalCharges: selectedDeliveryFee,
+          estimatedTotal,
+          isEstimate: true,
+          invoicePreference: form.invoicePreference,
+          invoiceSent: false,
+          notes: form.notes.trim(),
+          items: snapshottedItems
+        };
+
+        setSelectedEventDate(form.eventDate);
+        try {
+          const cloudResult = await onSubmitOrder(newOrder);
+          setSubmittedOrder({
+            ...newOrder,
+            cloudSaved: Boolean(cloudResult?.cloud),
+            emailSent: Boolean(cloudResult?.data?.emailSent)
+          });
+        } catch (err) {
+          setErrorMsg('Could not submit your order: ' + err.message);
+        }
+      };
+
+      if (submittedOrder) {
+        return (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20 animate-fade-up">
+            <div className="bg-oatmeal/50 border border-sand rounded-3xl p-6 sm:p-10 space-y-6 shadow-editorial">
+              <div className="space-y-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-espresso text-ivory text-[11px] uppercase tracking-widest">
+                  Pending Owner Confirmation · {submittedOrder.invoiceNumber}
+                </span>
+                <h1 className="font-serif text-3xl sm:text-5xl font-medium text-espresso">
+                  Thank you, {submittedOrder.customerName}.
+                </h1>
+                <p className="text-sm text-charcoal/80 leading-relaxed">
+                  Your order request for <strong>{submittedOrder.eventDate}</strong> has been received as <strong>Pending Confirmation</strong>. A booking is only confirmed once approved by A&T — Hiring Services.
+                </p>
+              </div>
+
+              {!submittedOrder.cloudSaved && (
+                <div className="p-4 rounded-2xl border border-amber-300 bg-amber-50 text-amber-950 text-xs leading-relaxed">
+                  <strong>Preview mode:</strong> Connect Supabase (`config.js` and Edge Functions) so orders are stored securely in the database and trigger Resend emails.
+                </div>
+              )}
+
+              <div className="p-4 rounded-2xl bg-ivory border border-sand text-xs text-charcoal/85 space-y-1">
+                <p>
+                  <strong>Invoice Preference:</strong>{' '}
+                  {submittedOrder.invoicePreference === 'email'
+                    ? `Receive invoice via email (${submittedOrder.customerEmail})`
+                    : 'I do not want to receive an invoice'}
+                </p>
+                {submittedOrder.invoicePreference === 'email' && (
+                  <p className="text-taupe">
+                    {submittedOrder.emailSent
+                      ? 'Email invoice request accepted by Resend.'
+                      : 'You can also view or print your estimated invoice below.'}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                {submittedOrder.invoicePreference === 'email' && (
+                  <button
+                    onClick={() => setShowInvoiceModal(true)}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal transition"
+                  >
+                    <IconPrinter />
+                    View / Print Estimated Invoice
+                  </button>
+                )}
+                <button
+                  onClick={onBackToCatalogue}
+                  className="px-6 py-3 rounded-full border border-espresso text-espresso text-xs uppercase tracking-widest font-medium hover:bg-oatmeal transition"
+                >
+                  Return to Collection
+                </button>
+              </div>
+            </div>
+
+            {showInvoiceModal && (
+              <BrandedInvoiceView
+                order={submittedOrder}
+                cms={cms}
+                currencySymbol={currencySymbol}
+                onClose={() => setShowInvoiceModal(false)}
+              />
+            )}
+          </section>
+        );
+      }
+
+      return (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 animate-fade-up">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.25em] text-taupe mb-2">Order & Booking Request</p>
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                Checkout
+              </h1>
+            </div>
+            <button
+              onClick={onBackToCatalogue}
+              className="text-xs uppercase tracking-widest text-espresso underline hover:text-charcoal"
+            >
+              ← Continue Browsing
+            </button>
+          </div>
+
+          {/* Client-Facing Ordering Guidance Message (Req. 14) */}
+          <div className="mb-8 p-5 rounded-2xl bg-oatmeal/60 border border-sand text-xs sm:text-sm text-charcoal/90 leading-relaxed">
+            <p className="uppercase tracking-widest text-[10px] text-taupe font-semibold mb-1">Important Ordering Information</p>
+            <p>{cms.orderingGuidanceMessage}</p>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-6 p-4 rounded-2xl bg-espresso text-ivory text-xs sm:text-sm leading-relaxed">
+              {errorMsg}
+            </div>
+          )}
+
+          {stockAudit.length > 0 && (
+            <div className="mb-6 p-4 rounded-2xl bg-oatmeal border border-espresso text-xs text-espresso space-y-1">
+              {stockAudit.map((c, idx) => (
+                <p key={idx}>
+                  {c.blocked
+                    ? `• ${form.eventDate} is blocked out for bookings.`
+                    : `• ${c.name}: requested ${c.requested}, available ${c.available} on ${form.eventDate}.`}
+                </p>
+              ))}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <form onSubmit={handleConfirmOrder} className="lg:col-span-7 bg-oatmeal/45 border border-sand rounded-3xl p-6 sm:p-8 space-y-6">
+              <h2 className="font-serif text-2xl font-medium text-espresso border-b border-sand pb-3">
+                Client, Event & Venue Details
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.customerName}
+                    onChange={(e) => setForm({ ...form, customerName: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    WhatsApp Contact Number (+27 Default) *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={form.customerPhone}
+                    onChange={(e) => setForm({ ...form, customerPhone: formatZAWhatsAppInput(e.target.value) })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Email Address {form.invoicePreference === 'email' ? '*' : '(Optional)'}
+                  </label>
+                  <input
+                    type="email"
+                    required={form.invoicePreference === 'email'}
+                    value={form.customerEmail}
+                    onChange={(e) => setForm({ ...form, customerEmail: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Event Occasion *</label>
+                  <select
+                    value={form.eventType}
+                    onChange={(e) => setForm({ ...form, eventType: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  >
+                    <option value="Wedding">Wedding</option>
+                    <option value="Private Dinner / Celebration">Private Dinner / Celebration</option>
+                    <option value="Birthday / Milestone">Birthday / Milestone</option>
+                    <option value="Corporate Function">Corporate Function</option>
+                    <option value="Baby Shower / Bridal Tea">Baby Shower / Bridal Tea</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              {form.eventType === 'Other' && (
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-espresso font-medium mb-1.5">
+                    Please specify the type of event. *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.otherEventType}
+                    onChange={(e) => setForm({ ...form, otherEventType: e.target.value })}
+                    placeholder="Please specify the type of event."
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso text-sm focus:outline-none"
+                  />
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Event Date (SAST · {todaySA} or later) *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    min={todaySA}
+                    value={form.eventDate}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val && !isValidNonPastSADate(val)) {
+                        setErrorMsg(`Past dates are not allowed. Earliest available date is ${todaySA}.`);
+                        return;
+                      }
+                      setErrorMsg('');
+                      setForm({ ...form, eventDate: val });
+                      setSelectedEventDate(val);
+                    }}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Business or Company Name (If Applicable)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.companyName}
+                    onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+                    placeholder="For corporate or business events"
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Suburb *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.suburb}
+                    onChange={(e) => setForm({ ...form, suburb: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Town or City *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.cityOrTown}
+                    onChange={(e) => setForm({ ...form, cityOrTown: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Venue Name</label>
+                  <input
+                    type="text"
+                    value={form.venueName}
+                    onChange={(e) => setForm({ ...form, venueName: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                  Additional Venue or Location Details
+                </label>
+                <input
+                  type="text"
+                  value={form.venueDetails}
+                  onChange={(e) => setForm({ ...form, venueDetails: e.target.value })}
+                  placeholder="Gate access, parking/loading bay notes, room or marquee details"
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+
+              {/* Delivery, Drop-Off & Collection Options (Req. 10) */}
+              <div className="space-y-2 pt-2 border-t border-sand">
+                <label className="block text-xs uppercase tracking-wider text-taupe">
+                  Delivery, Drop-Off & Collection Options *
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  {[
+                    {
+                      value: 'Drop-off (Free)',
+                      label: 'Drop-off — Free',
+                      detail: 'No delivery fee'
+                    },
+                    {
+                      value: 'Collection (Free)',
+                      label: 'Collection — Free',
+                      detail: 'No collection fee'
+                    },
+                    {
+                      value: 'Delivery to Venue',
+                      label: `Delivery to the venue (+${formatCurrency(deliveryToFee, currencySymbol)})`,
+                      detail: 'Additional delivery charge'
+                    },
+                    {
+                      value: 'Delivery from Venue',
+                      label: `Delivery from the venue (+${formatCurrency(deliveryFromFee, currencySymbol)})`,
+                      detail: 'Additional return service charge'
+                    }
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setForm({ ...form, fulfilmentMethod: opt.value })}
+                      className={`p-3.5 rounded-2xl border text-left transition ${
+                        form.fulfilmentMethod === opt.value
+                          ? 'bg-espresso text-ivory border-espresso'
+                          : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                      }`}
+                    >
+                      <p className="font-semibold">{opt.label}</p>
+                      <p className={`text-[11px] mt-0.5 ${form.fulfilmentMethod === opt.value ? 'text-oatmeal' : 'text-taupe'}`}>
+                        {opt.detail}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Invoice Options: Strictly Email or No Invoice (Req. 11) */}
+              <div className="space-y-2 pt-2 border-t border-sand">
+                <label className="block text-xs uppercase tracking-wider text-taupe">
+                  Invoice Preference *
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, invoicePreference: 'email' })}
+                    className={`p-3.5 rounded-2xl border text-left transition ${
+                      form.invoicePreference === 'email'
+                        ? 'bg-espresso text-ivory border-espresso'
+                        : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                    }`}
+                  >
+                    <p className="font-semibold">Receive invoice via email</p>
+                    <p className={`text-[11px] mt-0.5 ${form.invoicePreference === 'email' ? 'text-oatmeal' : 'text-taupe'}`}>
+                      Sent to your email address
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, invoicePreference: 'none' })}
+                    className={`p-3.5 rounded-2xl border text-left transition ${
+                      form.invoicePreference === 'none'
+                        ? 'bg-espresso text-ivory border-espresso'
+                        : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                    }`}
+                  >
+                    <p className="font-semibold">I do not want to receive an invoice.</p>
+                    <p className={`text-[11px] mt-0.5 ${form.invoicePreference === 'none' ? 'text-oatmeal' : 'text-taupe'}`}>
+                      Order recorded without customer invoice email
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Additional Notes</label>
+                <textarea
+                  rows="2"
+                  value={form.notes}
+                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                disabled={cart.length === 0 || stockAudit.length > 0}
+                className="w-full py-4 px-6 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-medium hover:bg-charcoal transition disabled:opacity-40 disabled:cursor-not-allowed shadow-editorial"
+              >
+                Submit Order Request (Estimate)
+              </button>
+            </form>
+
+            <aside className="lg:col-span-5 bg-oatmeal/50 border border-sand rounded-3xl p-6 sm:p-8 space-y-5 lg:sticky lg:top-24">
+              <h2 className="font-serif text-2xl font-medium text-espresso border-b border-sand pb-3">
+                Estimated Order Summary
+              </h2>
+
+              <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                {cart.map((item) => {
+                  const prod = products.find((p) => p.id === item.productId);
+                  const unitPrice = prod ? prod.price : item.unitPrice;
+                  const hasPrice = unitPrice !== null && unitPrice !== undefined && unitPrice !== '';
+                  return (
+                    <div key={item.cartKey} className="flex justify-between items-start gap-3 text-xs border-b border-sand/50 pb-3">
+                      <div>
+                        <p className="font-medium text-charcoal">{item.quantity} × {item.name}</p>
+                        {item.selectedColour && <p className="text-taupe">Colour: {item.selectedColour}</p>}
+                        {item.customSpec && <p className="text-taupe">{item.customSpec}</p>}
+                      </div>
+                      <div className="text-right shrink-0">
+                        {hasPrice ? (
+                          <p className="font-semibold text-espresso">
+                            {formatCurrency(Number(unitPrice) * item.quantity, currencySymbol)}
+                          </p>
+                        ) : (
+                          <span className="text-taupe">Price TBD</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2 space-y-2 text-xs">
+                <div className="flex justify-between text-charcoal/80">
+                  <span>Items Subtotal:</span>
+                  <span>{formatCurrency(itemsSubtotal, currencySymbol)}</span>
+                </div>
+                <div className="flex justify-between text-charcoal/80">
+                  <span>{form.fulfilmentMethod}:</span>
+                  <span>{selectedDeliveryFee > 0 ? formatCurrency(selectedDeliveryFee, currencySymbol) : 'Free'}</span>
+                </div>
+                <div className="flex justify-between items-baseline pt-2 border-t border-sand">
+                  <span className="text-xs uppercase tracking-wider text-taupe">Estimated Total</span>
+                  <span className="font-serif text-3xl font-semibold text-espresso">
+                    {formatCurrency(estimatedTotal, currencySymbol)}{hasUnpriced ? ' + TBD' : ''}
+                  </span>
+                </div>
+                <p className="text-[11px] text-taupe leading-relaxed bg-ivory/80 p-3.5 rounded-xl border border-sand/70">
+                  Estimate only — subject to final confirmation by A&T — Hiring Services. Bookings are only confirmed after owner approval.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      );
+    }
+
+    function RequestQuoteView({ products, onSubmitQuote, onBackHome }) {
+      const todaySA = getSouthAfricaTodayISO();
+      const [form, setForm] = useState({
+        fullName: '',
+        email: '',
+        phone: '+27 ',
+        eventType: 'Wedding',
+        otherEventType: '',
+        eventDate: '',
+        suburb: '',
+        cityOrTown: '',
+        venueName: '',
+        companyName: '',
+        venueDetails: '',
+        guestCount: '',
+        selectedProducts: [],
+        additionalDetails: ''
+      });
+      const [errorMsg, setErrorMsg] = useState('');
+      const [submittedQuote, setSubmittedQuote] = useState(null);
+
+      const toggleProductSelection = (name) => {
+        setForm((prev) => {
+          const exists = prev.selectedProducts.includes(name);
+          return {
+            ...prev,
+            selectedProducts: exists ? prev.selectedProducts.filter((p) => p !== name) : [...prev.selectedProducts, name]
+          };
+        });
+      };
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+        if (!isValidNonPastSADate(form.eventDate)) {
+          setErrorMsg(`Please choose an event date on or after ${todaySA} (South Africa time).`);
+          return;
+        }
+        if (form.eventType === 'Other' && !form.otherEventType.trim()) {
+          setErrorMsg('Please specify the type of event.');
+          return;
+        }
+        const normalizedWA = toWhatsAppInternationalDigits(form.phone);
+        const newQuote = {
+          id: generateId('QTE'),
+          createdAt: new Date().toISOString(),
+          status: 'Pending Review',
+          ...form,
+          phone: `+${normalizedWA}`,
+          eventLocation: `${form.venueName.trim() ? form.venueName.trim() + ', ' : ''}${form.suburb.trim()}, ${form.cityOrTown.trim()}`
+        };
+        try {
+          const result = await onSubmitQuote(newQuote);
+          setSubmittedQuote({ ...newQuote, cloudSaved: Boolean(result?.cloud) });
+        } catch (err) {
+          setErrorMsg('Could not submit quote request: ' + err.message);
+        }
+      };
+
+      if (submittedQuote) {
+        return (
+          <section className="max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-fade-up">
+            <div className="bg-oatmeal/50 border border-sand rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-editorial">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-espresso text-ivory text-[11px] uppercase tracking-widest">
+                Reference: {submittedQuote.id}
+              </span>
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                Quotation Request Received
+              </h1>
+              <p className="text-sm text-charcoal/85 leading-relaxed max-w-lg mx-auto">
+                Thank you, <strong>{submittedQuote.fullName}</strong>. A quotation request is not a confirmed booking until reviewed and approved.
+              </p>
+              <button
+                onClick={onBackHome}
+                className="px-8 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest hover:bg-charcoal transition"
+              >
+                Return to Homepage
+              </button>
+            </div>
+          </section>
+        );
+      }
+
+      return (
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 animate-fade-up">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+            <p className="text-xs uppercase tracking-[0.28em] text-taupe">Bespoke Pricing & Consultation</p>
+            <h1 className="font-serif text-4xl sm:text-6xl font-medium text-espresso">Request a Quote</h1>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-6 p-4 rounded-2xl bg-espresso text-ivory text-xs sm:text-sm">{errorMsg}</div>
+          )}
+
+          <form onSubmit={handleSubmit} className="bg-oatmeal/45 border border-sand rounded-3xl p-6 sm:p-10 space-y-6 shadow-subtle">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Full Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.fullName}
+                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Email Address *</label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">WhatsApp Contact (+27) *</label>
+                <input
+                  type="tel"
+                  required
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: formatZAWhatsAppInput(e.target.value) })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Event Occasion *</label>
+                <select
+                  value={form.eventType}
+                  onChange={(e) => setForm({ ...form, eventType: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                >
+                  <option value="Wedding">Wedding</option>
+                  <option value="Private Gathering">Private Gathering</option>
+                  <option value="Birthday / Celebration">Birthday / Celebration</option>
+                  <option value="Corporate Event">Corporate Event</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Event Date (SAST) *</label>
+                <input
+                  type="date"
+                  required
+                  min={todaySA}
+                  value={form.eventDate}
+                  onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Approx. Guests</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={form.guestCount}
+                  onChange={(e) => setForm({ ...form, guestCount: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+            </div>
+
+            {form.eventType === 'Other' && (
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-espresso font-medium mb-1.5">
+                  Please specify the type of event. *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.otherEventType}
+                  onChange={(e) => setForm({ ...form, otherEventType: e.target.value })}
+                  placeholder="Please specify the type of event."
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso text-sm"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Suburb *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.suburb}
+                  onChange={(e) => setForm({ ...form, suburb: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Town or City *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.cityOrTown}
+                  onChange={(e) => setForm({ ...form, cityOrTown: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Venue Name</label>
+                <input
+                  type="text"
+                  value={form.venueName}
+                  onChange={(e) => setForm({ ...form, venueName: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Business / Company</label>
+                <input
+                  type="text"
+                  value={form.companyName}
+                  onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Additional Venue or Location Details</label>
+              <input
+                type="text"
+                value={form.venueDetails}
+                onChange={(e) => setForm({ ...form, venueDetails: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-taupe mb-2">Items of Interest</label>
+              <div className="flex flex-wrap gap-2">
+                {products.map((p) => {
+                  const active = form.selectedProducts.includes(p.name);
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => toggleProductSelection(p.name)}
+                      className={`px-3 py-1.5 rounded-full text-xs border transition ${
+                        active ? 'bg-espresso text-ivory border-espresso' : 'bg-ivory text-charcoal border-sand'
+                      }`}
+                    >
+                      {active ? '✓ ' : '+ '}{p.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Additional Details</label>
+              <textarea
+                rows="3"
+                value={form.additionalDetails}
+                onChange={(e) => setForm({ ...form, additionalDetails: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              className="px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-medium hover:bg-charcoal transition shadow-subtle"
+            >
+              Submit Quote Enquiry
+            </button>
+          </form>
+        </section>
+      );
+    }
+
+    function AdminDashboard({
+      products,
+      setProducts,
+      orders,
+      setOrders,
+      quotes,
+      setQuotes,
+      blockedDates,
+      setBlockedDates,
+      deliverySettings,
+      setDeliverySettings,
+      backdropDimensions,
+      setBackdropDimensions,
+      cms,
+      setCms,
+      currencySymbol,
+      onExitAdmin
+    }) {
+      const [session, setSession] = useState(null);
+      const [loginEmail, setLoginEmail] = useState('');
+      const [loginPassword, setLoginPassword] = useState('');
+      const [loginError, setLoginError] = useState('');
+      const [activeTab, setActiveTab] = useState('calendar');
+      const [blockDateInput, setBlockDateInput] = useState('');
+      const [selectedInvoiceOrder, setSelectedInvoiceOrder] = useState(null);
+      const [adminToast, setAdminToast] = useState('');
+
+      const notifyAdmin = (msg) => {
+        setAdminToast(msg);
+        setTimeout(() => setAdminToast(''), 2800);
+      };
+
+      useEffect(() => {
+        if (!atSupabase) return;
+        atSupabase.auth.getSession().then(({ data }) => {
+          const user = data?.session?.user;
+          if (user && user.email?.toLowerCase() === String(window.AT_OWNER_EMAIL || '').toLowerCase()) {
+            setSession({ email: user.email, role: 'Owner' });
+          } else if (user) {
+            atSupabase.auth.signOut();
+          }
+        });
+        const { data: listener } = atSupabase.auth.onAuthStateChange((_event, nextSess) => {
+          const user = nextSess?.user;
+          if (user && user.email?.toLowerCase() === String(window.AT_OWNER_EMAIL || '').toLowerCase()) {
+            setSession({ email: user.email, role: 'Owner' });
+          } else {
+            if (user) atSupabase.auth.signOut();
+            setSession(null);
+          }
+        });
+        return () => listener.subscription.unsubscribe();
+      }, []);
+
+      const handleLogin = async (e) => {
+        e.preventDefault();
+        setLoginError('');
+        if (!atSupabase) {
+          setLoginError('Supabase is not configured yet. Update config.js and create your owner account in Supabase Authentication.');
+          return;
+        }
+        const { data, error } = await atSupabase.auth.signInWithPassword({
+          email: loginEmail.trim(),
+          password: loginPassword
+        });
+        if (error) {
+          setLoginError(error.message || 'Authentication failed.');
+          return;
+        }
+        if (data.user.email?.toLowerCase() !== String(window.AT_OWNER_EMAIL || '').toLowerCase()) {
+          await atSupabase.auth.signOut();
+          setLoginError('Authorised owner account required.');
+          return;
+        }
+        setSession({ email: data.user.email, role: 'Owner' });
+      };
+
+      const handleLogout = async () => {
+        if (atSupabase) await atSupabase.auth.signOut();
+        setSession(null);
+      };
+
+      if (!session) {
+        return (
+          <section className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-ivory">
+            <div className="w-full max-w-md bg-oatmeal/60 border border-sand rounded-3xl p-8 sm:p-10 shadow-editorial space-y-6">
+              <div className="text-center space-y-2">
+                <div className="w-11 h-11 rounded-full bg-espresso text-ivory flex items-center justify-center mx-auto">
+                  <IconLock />
+                </div>
+                <p className="text-[10px] uppercase tracking-[0.28em] text-taupe">Private Owner Portal · /admin</p>
+                <h1 className="font-serif text-3xl font-medium text-espresso">Owner Sign In</h1>
+              </div>
+
+              <form onSubmit={handleLogin} className="space-y-4">
+                {loginError && (
+                  <div className="p-3 rounded-xl bg-espresso text-ivory text-xs text-center">{loginError}</div>
+                )}
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1">Owner Email</label>
+                  <input
+                    type="email"
+                    required
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
+                    placeholder="owner@athiringservices.co.za"
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1">Password</label>
+                  <input
+                    type="password"
+                    required
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal transition"
+                >
+                  Sign In
+                </button>
+              </form>
+
+              <div className="pt-4 border-t border-sand text-center">
+                <button onClick={onExitAdmin} className="text-xs text-taupe hover:text-espresso">
+                  ← Back to Website
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      // Calendar summary by date
+      const dateEntries = useMemo(() => {
+        const map = new Map();
+        blockedDates.forEach((d) => {
+          map.set(d, { date: d, blocked: true, pending: [], confirmed: [] });
+        });
+        orders.forEach((ord) => {
+          if (!ord.eventDate || ord.status === 'Cancelled') return;
+          const entry = map.get(ord.eventDate) || { date: ord.eventDate, blocked: false, pending: [], confirmed: [] };
+          if (CONFIRMED_BOOKING_STATUSES.includes(ord.status)) {
+            entry.confirmed.push(ord);
+          } else {
+            entry.pending.push(ord);
+          }
+          map.set(ord.eventDate, entry);
+        });
+        return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+      }, [blockedDates, orders]);
+
+      const handleBlockDate = (e) => {
+        e.preventDefault();
+        if (!blockDateInput) return;
+        if (!blockedDates.includes(blockDateInput)) {
+          setBlockedDates((prev) => [...prev, blockDateInput].sort());
+          notifyAdmin(`Blocked ${blockDateInput}`);
+        }
+        setBlockDateInput('');
+      };
+
+      const handleOrderStatus = (orderId, nextStatus) => {
+        setOrders((prev) =>
+          prev.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
+        );
+        notifyAdmin(`Order status updated to ${nextStatus}`);
+      };
+
+      return (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-up">
+          <div className="bg-espresso text-ivory rounded-3xl p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-editorial">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-sand">Private Owner Portal · {session.email}</p>
+              <h1 className="font-serif text-3xl sm:text-4xl font-medium mt-1">A&T — Administration</h1>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={onExitAdmin}
+                className="px-4 py-2 rounded-full border border-sand/40 text-xs uppercase tracking-wider hover:bg-ivory/10 transition"
+              >
+                View Public Site
+              </button>
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2 rounded-full bg-ivory text-espresso text-xs uppercase tracking-wider font-medium hover:bg-oatmeal transition"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+
+          {adminToast && (
+            <div className="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-wider shadow-xl">
+              {adminToast}
+            </div>
+          )}
+
+          <div className="flex overflow-x-auto gap-2 pb-3 mb-6 border-b border-sand">
+            {[
+              { id: 'calendar', label: 'Booking Calendar' },
+              { id: 'pricing', label: '20-Item Pricing & Stock' },
+              { id: 'delivery', label: 'Delivery & Backdrop' },
+              { id: 'orders', label: `Orders (${orders.length})` },
+              { id: 'quotes', label: `Quotes (${quotes.length})` },
+              { id: 'settings', label: 'WhatsApp & Details' }
+            ].map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setActiveTab(t.id)}
+                className={`px-4 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition ${
+                  activeTab === t.id ? 'bg-espresso text-ivory' : 'bg-oatmeal/50 text-charcoal border border-sand'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {/* BOOKING CALENDAR & AVAILABILITY (Req. 1) */}
+          {activeTab === 'calendar' && (
+            <div className="space-y-6">
+              <form onSubmit={handleBlockDate} className="bg-oatmeal/45 border border-sand rounded-2xl p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <h2 className="font-serif text-2xl font-medium text-espresso">Booking Calendar & Availability</h2>
+                  <p className="text-xs text-taupe">
+                    Manually block dates, view pending requests vs. owner-confirmed bookings, and approve bookings.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="date"
+                    min={getSouthAfricaTodayISO()}
+                    value={blockDateInput}
+                    onChange={(e) => setBlockDateInput(e.target.value)}
+                    className="px-3.5 py-2 rounded-xl bg-ivory border border-sand text-xs"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-wider"
+                  >
+                    Block Date
+                  </button>
+                </div>
+              </form>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {dateEntries.length === 0 ? (
+                  <div className="col-span-full bg-oatmeal/40 border border-sand rounded-2xl p-8 text-center text-xs text-taupe">
+                    No blocked dates, pending requests, or confirmed bookings recorded yet. All open dates are available.
+                  </div>
+                ) : (
+                  dateEntries.map((d) => (
+                    <div key={d.date} className="bg-oatmeal/45 border border-sand rounded-2xl p-5 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-serif text-2xl font-semibold text-espresso">{d.date}</span>
+                        {d.blocked && (
+                          <button
+                            onClick={() => {
+                              setBlockedDates((prev) => prev.filter((x) => x !== d.date));
+                              notifyAdmin(`Unblocked ${d.date}`);
+                            }}
+                            className="px-2.5 py-1 rounded-full bg-charcoal text-ivory text-[10px] uppercase tracking-wider"
+                          >
+                            Manually Blocked · Unblock
+                          </button>
+                        )}
+                      </div>
+
+                      {d.confirmed.length > 0 && (
+                        <div className="space-y-1.5 text-xs">
+                          <p className="text-[10px] uppercase tracking-widest font-semibold text-espresso">Confirmed Bookings</p>
+                          {d.confirmed.map((o) => (
+                            <div key={o.id} className="p-2.5 rounded-xl bg-ivory border border-espresso/40">
+                              <p className="font-medium text-espresso">{o.invoiceNumber} — {o.customerName}</p>
+                              <p className="text-taupe">{o.eventLocation}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {d.pending.length > 0 && (
+                        <div className="space-y-1.5 text-xs">
+                          <p className="text-[10px] uppercase tracking-widest font-semibold text-taupe">Pending Requests (Unconfirmed)</p>
+                          {d.pending.map((o) => (
+                            <div key={o.id} className="p-2.5 rounded-xl bg-ivory border border-sand flex items-center justify-between gap-2">
+                              <div>
+                                <p className="font-medium text-charcoal">{o.invoiceNumber} — {o.customerName}</p>
+                                <p className="text-taupe">{o.status}</p>
+                              </div>
+                              <button
+                                onClick={() => handleOrderStatus(o.id, 'Confirmed')}
+                                className="px-3 py-1.5 rounded-full bg-espresso text-ivory text-[10px] uppercase tracking-wider shrink-0"
+                              >
+                                Approve & Confirm
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* 20-ITEM PRICING & STOCK (Req. 3) */}
+          {activeTab === 'pricing' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {products.map((prod) => (
+                <div key={prod.id} className="bg-oatmeal/45 border border-sand rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-widest text-taupe">{prod.category}</p>
+                    <h3 className="font-serif text-xl font-medium text-espresso">{prod.name}</h3>
+                    <p className="text-[11px] text-taupe">Image: {prod.image}</p>
+                  </div>
+                  <div className="flex items-center gap-3 text-xs">
+                    <label className="flex items-center gap-1">
+                      <span className="text-taupe">{currencySymbol}</span>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        placeholder="TBD"
+                        value={prod.price === null || prod.price === undefined ? '' : prod.price}
+                        onChange={(e) => {
+                          const v = e.target.value === '' ? null : Math.max(0, parseFloat(e.target.value));
+                          setProducts((prev) => prev.map((p) => (p.id === prod.id ? { ...p, price: isNaN(v) ? null : v } : p)));
+                        }}
+                        className="w-24 px-2.5 py-2 rounded-xl bg-ivory border border-sand text-right font-medium"
+                      />
+                    </label>
+                    <label className="flex items-center gap-1">
+                      <span className="text-taupe">Stock:</span>
+                      <input
+                        type="number"
+                        min="0"
+                        value={prod.totalStock}
+                        onChange={(e) => {
+                          const s = Math.max(0, parseInt(e.target.value, 10) || 0);
+                          setProducts((prev) => prev.map((p) => (p.id === prod.id ? { ...p, totalStock: s } : p)));
+                        }}
+                        className="w-16 px-2 py-2 rounded-xl bg-ivory border border-sand text-center font-medium"
+                      />
+                    </label>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* DELIVERY CHARGES & BACKDROP DIMENSIONS (Reqs. 10 & 13) */}
+          {activeTab === 'delivery' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-oatmeal/45 border border-sand rounded-2xl p-6 space-y-4 text-xs">
+                <h2 className="font-serif text-2xl font-medium text-espresso">Delivery & Collection Charges</h2>
+                <p className="text-taupe">Drop-off and collection options remain free. Set fees for venue delivery options below.</p>
+                <div>
+                  <label className="block uppercase tracking-wider text-taupe mb-1">Delivery to the venue ({currencySymbol})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={deliverySettings.deliveryToVenueFee}
+                    onChange={(e) =>
+                      setDeliverySettings({ ...deliverySettings, deliveryToVenueFee: Math.max(0, parseFloat(e.target.value) || 0) })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block uppercase tracking-wider text-taupe mb-1">Delivery from the venue ({currencySymbol})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={deliverySettings.deliveryFromVenueFee}
+                    onChange={(e) =>
+                      setDeliverySettings({ ...deliverySettings, deliveryFromVenueFee: Math.max(0, parseFloat(e.target.value) || 0) })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="bg-oatmeal/45 border border-sand rounded-2xl p-6 space-y-4 text-xs">
+                <h2 className="font-serif text-2xl font-medium text-espresso">Backdrop Dimensions</h2>
+                <p className="text-taupe">Displayed on the public website for the Backdrop rental item.</p>
+                <input
+                  type="text"
+                  value={backdropDimensions}
+                  onChange={(e) => setBackdropDimensions(e.target.value)}
+                  placeholder="Enter current backdrop dimensions (e.g., 2.4m W x 2.2m H)"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* ORDERS */}
+          {activeTab === 'orders' && (
+            <div className="space-y-4">
+              {orders.length === 0 ? (
+                <div className="bg-oatmeal/40 border border-sand rounded-2xl p-8 text-center text-xs text-taupe">
+                  No orders yet.
+                </div>
+              ) : (
+                orders.map((ord) => (
+                  <div key={ord.id} className="bg-oatmeal/45 border border-sand rounded-2xl p-5 space-y-3 text-xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sand pb-3">
+                      <div>
+                        <span className="font-semibold text-sm text-espresso">{ord.invoiceNumber}</span>
+                        <span className="ml-2 px-2.5 py-0.5 rounded-full bg-ivory border border-sand">{ord.status}</span>
+                        <p className="mt-1">
+                          <strong>{ord.customerName}</strong> · {ord.customerPhone} · {ord.customerEmail || 'No email'}
+                        </p>
+                        <p className="text-taupe">
+                          Date: <strong>{ord.eventDate}</strong> · {ord.eventType}
+                          {ord.eventType === 'Other' && ord.otherEventType ? ` (${ord.otherEventType})` : ''} · {ord.eventLocation}
+                          {ord.companyName ? ` · Company: ${ord.companyName}` : ''}
+                        </p>
+                        <p className="text-taupe">
+                          Logistics: {ord.fulfilmentMethod} · Invoice: {ord.invoicePreference === 'email' ? 'Email' : 'No invoice'}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <select
+                          value={ord.status}
+                          onChange={(e) => handleOrderStatus(ord.id, e.target.value)}
+                          className="px-3 py-2 rounded-xl bg-ivory border border-sand font-medium text-espresso"
+                        >
+                          {ORDER_STATUSES.map((st) => (
+                            <option key={st} value={st}>{st}</option>
+                          ))}
+                        </select>
+                        <button
+                          onClick={() => setSelectedInvoiceOrder(ord)}
+                          className="px-4 py-2 rounded-full bg-espresso text-ivory uppercase tracking-wider"
+                        >
+                          Invoice
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      {(ord.items || []).map((it, i) => (
+                        <div key={i} className="flex justify-between bg-ivory/70 px-3 py-2 rounded-xl border border-sand/60">
+                          <span>{it.quantity}× {it.name}{it.selectedColour ? ` (${it.selectedColour})` : ''}{it.customSpec ? ` [${it.customSpec}]` : ''}</span>
+                          <span className="font-medium text-espresso">
+                            {it.unitPrice !== null ? formatCurrency(it.unitPrice * it.quantity, currencySymbol) : 'TBD'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* QUOTES */}
+          {activeTab === 'quotes' && (
+            <div className="space-y-4">
+              {quotes.length === 0 ? (
+                <div className="bg-oatmeal/40 border border-sand rounded-2xl p-8 text-center text-xs text-taupe">
+                  No quote enquiries yet.
+                </div>
+              ) : (
+                quotes.map((q) => (
+                  <div key={q.id} className="bg-oatmeal/45 border border-sand rounded-2xl p-5 space-y-2 text-xs">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <span className="font-semibold text-sm text-espresso">{q.id} — {q.fullName}</span>
+                        <p className="text-taupe">{q.phone} · {q.email} · Date: {q.eventDate} · {q.eventLocation}</p>
+                        <p className="text-taupe">Occasion: {q.eventType}{q.otherEventType ? ` (${q.otherEventType})` : ''}{q.companyName ? ` · ${q.companyName}` : ''}</p>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-ivory border border-sand">{q.status}</span>
+                    </div>
+                    {q.additionalDetails && <p className="bg-ivory/70 p-3 rounded-xl border border-sand/60">{q.additionalDetails}</p>}
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* WHATSAPP ENQUIRY NUMBERS & GUIDANCE (Reqs. 7, 14 & 16) */}
+          {activeTab === 'settings' && (
+            <div className="bg-oatmeal/45 border border-sand rounded-2xl p-6 space-y-4 text-xs">
+              <h2 className="font-serif text-2xl font-medium text-espresso">WhatsApp Enquiry Numbers & Ordering Message</h2>
+              <p className="text-taupe">Used for direct customer enquiries only (never for invoices or automated order notifications).</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block uppercase tracking-wider text-taupe mb-1">WhatsApp Number 1</label>
+                  <input
+                    type="text"
+                    value={cms.whatsappNumber1}
+                    onChange={(e) => setCms({ ...cms, whatsappNumber1: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block uppercase tracking-wider text-taupe mb-1">WhatsApp Number 2</label>
+                  <input
+                    type="text"
+                    value={cms.whatsappNumber2}
+                    onChange={(e) => setCms({ ...cms, whatsappNumber2: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block uppercase tracking-wider text-taupe mb-1">Client-Facing Ordering Message</label>
+                <textarea
+                  rows="3"
+                  value={cms.orderingGuidanceMessage}
+                  onChange={(e) => setCms({ ...cms, orderingGuidanceMessage: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm"
+                ></textarea>
+              </div>
+            </div>
+          )}
+
+          {selectedInvoiceOrder && (
+            <BrandedInvoiceView
+              order={selectedInvoiceOrder}
+              cms={cms}
+              currencySymbol={currencySymbol}
+              onClose={() => setSelectedInvoiceOrder(null)}
+            />
+          )}
+        </section>
+      );
+    }
+
+    function App() {
+      const todaySA = getSouthAfricaTodayISO();
+
+      const [products, setProducts] = useState(INITIAL_PRODUCTS);
+      const [runnerColours, setRunnerColours] = useState(INITIAL_RUNNER_COLOURS);
+      const [cms, setCms] = useState(INITIAL_CMS);
+      const [deliverySettings, setDeliverySettings] = useState(INITIAL_DELIVERY_SETTINGS);
+      const [backdropDimensions, setBackdropDimensions] = useState('');
+      const [blockedDates, setBlockedDates] = useState([]);
+
+      // Isolated per-client cart & selected date in sessionStorage (never shared across accounts)
+      const [cart, setCart] = useState(() => {
+        try {
+          const raw = sessionStorage.getItem(CART_SESSION_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      });
+
+      const [selectedEventDate, setSelectedEventDate] = useState(() => {
+        try {
+          const saved = sessionStorage.getItem(EVENT_DATE_SESSION_KEY) || '';
+          return isValidNonPastSADate(saved) ? saved : '';
+        } catch {
+          return '';
+        }
+      });
+
+      // Owner-only private records (never stored in localStorage for public visitors)
+      const [orders, setOrders] = useState([]);
+      const [quotes, setQuotes] = useState([]);
+      const [ownerSession, setOwnerSession] = useState(null);
+      const [cloudSyncReady, setCloudSyncReady] = useState(false);
+      const hadOwnerSession = useRef(false);
+
+      const [currentView, setCurrentView] = useState(() =>
+        window.location.hash === '#/admin' ? 'admin' : 'home'
+      );
+      const [isBagOpen, setIsBagOpen] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [activeCategory, setActiveCategory] = useState('All');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [dateNotice, setDateNotice] = useState('');
+
+      useEffect(() => {
+        try {
+          sessionStorage.setItem(CART_SESSION_KEY, JSON.stringify(cart));
+        } catch {}
+      }, [cart]);
+
+      useEffect(() => {
+        try {
+          if (selectedEventDate && isValidNonPastSADate(selectedEventDate)) {
+            sessionStorage.setItem(EVENT_DATE_SESSION_KEY, selectedEventDate);
+          } else {
+            sessionStorage.removeItem(EVENT_DATE_SESSION_KEY);
+          }
+        } catch {}
+      }, [selectedEventDate]);
+
+      // Public catalogue & settings read
+      useEffect(() => {
+        if (!atSupabase) return;
+        let active = true;
+        atSupabase
+          .from('app_data')
+          .select('key, value')
+          .in('key', ['products', 'runner_colours', 'cms', 'delivery_settings', 'backdrop_dimensions', 'blocked_dates'])
+          .then(({ data, error }) => {
+            if (!active || error || !data) return;
+            const map = Object.fromEntries(data.map((r) => [r.key, r.value]));
+            if (Array.isArray(map.products)) setProducts(map.products);
+            if (Array.isArray(map.runner_colours)) setRunnerColours(map.runner_colours);
+            if (map.cms && typeof map.cms === 'object') setCms((prev) => ({ ...prev, ...map.cms }));
+            if (map.delivery_settings && typeof map.delivery_settings === 'object') {
+              setDeliverySettings((prev) => ({ ...prev, ...map.delivery_settings }));
+            }
+            if (typeof map.backdrop_dimensions === 'string') setBackdropDimensions(map.backdrop_dimensions);
+            if (Array.isArray(map.blocked_dates)) setBlockedDates(map.blocked_dates);
+          });
+        return () => { active = false; };
+      }, []);
+
+      // Owner auth state & clear private records on sign-out
+      useEffect(() => {
+        if (!atSupabase) return;
+        atSupabase.auth.getSession().then(({ data }) => {
+          const u = data?.session?.user;
+          const validOwner = u && u.email?.toLowerCase() === String(window.AT_OWNER_EMAIL || '').toLowerCase();
+          if (validOwner) hadOwnerSession.current = true;
+          setOwnerSession(validOwner ? data.session : null);
+        });
+
+        const { data: listener } = atSupabase.auth.onAuthStateChange((_ev, nextSess) => {
+          const u = nextSess?.user;
+          const validOwner = u && u.email?.toLowerCase() === String(window.AT_OWNER_EMAIL || '').toLowerCase();
+          if (validOwner) {
+            hadOwnerSession.current = true;
+            setOwnerSession(nextSess);
+          } else {
+            if (hadOwnerSession.current) {
+              hadOwnerSession.current = false;
+              setOrders([]);
+              setQuotes([]);
+            }
+            setOwnerSession(null);
+            setCloudSyncReady(false);
+          }
+        });
+        return () => listener.subscription.unsubscribe();
+      }, []);
+
+      // Load private orders & quotes exclusively for signed-in owner
+      useEffect(() => {
+        if (!atSupabase || !ownerSession) {
+          setCloudSyncReady(false);
+          return;
+        }
+        let active = true;
+        (async () => {
+          const { data, error } = await atSupabase
+            .from('public_requests')
+            .select('kind, payload, created_at')
+            .order('created_at', { ascending: false });
+          if (!active) return;
+          if (!error && data) {
+            setOrders(data.filter((r) => r.kind === 'order').map((r) => r.payload));
+            setQuotes(data.filter((r) => r.kind === 'quote').map((r) => r.payload));
+          }
+          setCloudSyncReady(true);
+        })();
+        return () => { active = false; };
+      }, [ownerSession]);
+
+      // Sync owner edits back to Supabase
+      useEffect(() => {
+        if (!atSupabase || !ownerSession || !cloudSyncReady) return;
+        const rows = [
+          { key: 'products', value: products },
+          { key: 'runner_colours', value: runnerColours },
+          { key: 'cms', value: cms },
+          { key: 'delivery_settings', value: deliverySettings },
+          { key: 'backdrop_dimensions', value: backdropDimensions },
+          { key: 'blocked_dates', value: blockedDates }
+        ];
+        atSupabase
+          .from('app_data')
+          .upsert(rows.map((r) => ({ ...r, updated_at: new Date().toISOString() })), { onConflict: 'key' })
+          .then(({ error }) => {
+            if (error) console.error('Admin sync error:', error.message);
+          });
+      }, [ownerSession, cloudSyncReady, products, runnerColours, cms, deliverySettings, backdropDimensions, blockedDates]);
+
+      useEffect(() => {
+        const onHashChange = () => {
+          if (window.location.hash === '#/admin') setCurrentView('admin');
+        };
+        window.addEventListener('hashchange', onHashChange);
+        return () => window.removeEventListener('hashchange', onHashChange);
+      }, []);
+
+      const navigateTo = (view, sectionId = null) => {
+        setCurrentView(view);
+        setMobileMenuOpen(false);
+        if (view === 'admin') {
+          window.location.hash = '#/admin';
+        } else if (window.location.hash === '#/admin') {
+          window.history.pushState('', document.title, window.location.pathname + window.location.search);
+        }
+        if (sectionId) {
+          setTimeout(() => {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      const handleEventDateSelection = (val) => {
+        if (!val) {
+          setSelectedEventDate('');
+          setDateNotice('');
+          return;
+        }
+        if (!isValidNonPastSADate(val)) {
+          setSelectedEventDate('');
+          setDateNotice(`Past dates are disabled. Please choose ${todaySA} or a later date (SAST).`);
+          return;
+        }
+        if (blockedDates.includes(val)) {
+          setDateNotice(`${val} is currently blocked out for bookings.`);
+        } else {
+          setDateNotice('');
+        }
+        setSelectedEventDate(val);
+      };
+
+      const handleAddToOrder = (newItem) => {
+        const cartKey = `${newItem.productId}::${newItem.selectedColour || ''}::${newItem.customSpec || ''}`;
+        setCart((prev) => {
+          const existing = prev.find((i) => i.cartKey === cartKey);
+          const prod = products.find((p) => p.id === newItem.productId);
+          const maxStock = prod ? calculateDateAvailableStock(prod, selectedEventDate, orders, blockedDates) : 999;
+          if (existing) {
+            return prev.map((i) =>
+              i.cartKey === cartKey ? { ...i, quantity: Math.min(maxStock, i.quantity + newItem.quantity) } : i
+            );
+          }
+          return [...prev, { ...newItem, cartKey }];
+        });
+      };
+
+      const handleUpdateCartQty = (cartKey, nextQty) => {
+        if (nextQty <= 0) {
+          setCart((prev) => prev.filter((i) => i.cartKey !== cartKey));
+          return;
+        }
+        setCart((prev) => prev.map((i) => (i.cartKey === cartKey ? { ...i, quantity: nextQty } : i)));
+      };
+
+      const handleRemoveCartItem = (cartKey) => {
+        setCart((prev) => prev.filter((i) => i.cartKey !== cartKey));
+      };
+
+      const handleOrderSubmitted = async (newOrder) => {
+        const result = await submitPublicRequest('order', newOrder);
+        if (ownerSession) setOrders((prev) => [result?.data?.order || newOrder, ...prev]);
+        setCart([]);
+        try { sessionStorage.removeItem(CART_SESSION_KEY); } catch {}
+        return result;
+      };
+
+      const handleQuoteSubmitted = async (newQuote) => {
+        const result = await submitPublicRequest('quote', newQuote);
+        if (ownerSession) setQuotes((prev) => [newQuote, ...prev]);
+        return result;
+      };
+
+      const totalCartCount = useMemo(
+        () => cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0),
+        [cart]
+      );
+
+      const categories = ['All', 'Table Linen', 'Glassware', 'Tableware', 'Event Equipment & Décor'];
+      const filteredProducts = useMemo(() => {
+        return products.filter((p) => {
+          const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+      }, [products, activeCategory, searchQuery]);
+
+      const wa1Href = toWaMeHref(cms.whatsappNumber1, 'Hello A&T — Hiring Services, I have an enquiry before placing an order.');
+      const wa2Href = toWaMeHref(cms.whatsappNumber2, 'Hello A&T — Hiring Services, I have an enquiry before placing an order.');
+
+      return (
+        <div className="min-h-screen flex flex-col bg-ivory text-charcoal overflow-x-hidden">
+          {cms.announcement && currentView !== 'admin' && (
+            <div className="bg-espresso text-ivory text-[11px] tracking-[0.18em] uppercase text-center py-2.5 px-4">
+              {cms.announcement}
+            </div>
+          )}
+
+          <header className="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-sand/70">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+              <button onClick={() => navigateTo('home')} className="text-left focus:outline-none">
+                <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-espresso block leading-none">
+                  A&T
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.32em] text-taupe block mt-0.5">
+                  Hiring Services
+                </span>
+              </button>
+
+              <nav className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-charcoal/85">
+                <button onClick={() => navigateTo('home')} className="hover:text-espresso transition">
+                  Home
+                </button>
+                <button onClick={() => navigateTo('home', 'about-us')} className="hover:text-espresso transition">
+                  About Us
+                </button>
+                <button onClick={() => navigateTo('home', 'rental-collection')} className="hover:text-espresso transition">
+                  Rental Collection
+                </button>
+                <button onClick={() => navigateTo('home', 'our-services')} className="hover:text-espresso transition">
+                  Our Services
+                </button>
+                <button onClick={() => navigateTo('quote')} className="hover:text-espresso transition">
+                  Request a Quote
+                </button>
+              </nav>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIsBagOpen(true)}
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-oatmeal/75 hover:bg-oatmeal border border-sand text-espresso text-xs uppercase tracking-widest font-medium transition"
+                  aria-label="Open Order Bag"
+                >
+                  <IconBag />
+                  <span className="hidden sm:inline">Order</span>
+                  <span className="px-2 py-0.5 rounded-full bg-espresso text-ivory text-[11px] font-semibold">
+                    {totalCartCount}
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="lg:hidden p-2.5 rounded-full border border-sand text-espresso"
+                  aria-label="Toggle Menu"
+                >
+                  {mobileMenuOpen ? <IconClose /> : <IconMenu />}
+                </button>
+              </div>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="lg:hidden bg-ivory border-b border-sand px-6 py-6 space-y-4 text-xs uppercase tracking-[0.2em]">
+                <button onClick={() => navigateTo('home')} className="block w-full text-left py-1.5">Home</button>
+                <button onClick={() => navigateTo('home', 'about-us')} className="block w-full text-left py-1.5">About Us</button>
+                <button onClick={() => navigateTo('home', 'rental-collection')} className="block w-full text-left py-1.5">Rental Collection</button>
+                <button onClick={() => navigateTo('home', 'our-services')} className="block w-full text-left py-1.5">Our Services</button>
+                <button onClick={() => navigateTo('quote')} className="block w-full text-left py-1.5 text-espresso font-semibold">Request a Quote</button>
+                <button onClick={() => navigateTo('admin')} className="block w-full text-left py-1.5 text-taupe border-t border-sand pt-3">Admin Portal</button>
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {currentView === 'admin' && (
+              <AdminDashboard
+                products={products}
+                setProducts={setProducts}
+                orders={orders}
+                setOrders={setOrders}
+                quotes={quotes}
+                setQuotes={setQuotes}
+                blockedDates={blockedDates}
+                setBlockedDates={setBlockedDates}
+                deliverySettings={deliverySettings}
+                setDeliverySettings={setDeliverySettings}
+                backdropDimensions={backdropDimensions}
+                setBackdropDimensions={setBackdropDimensions}
+                cms={cms}
+                setCms={setCms}
+                currencySymbol="R"
+                onExitAdmin={() => navigateTo('home')}
+              />
+            )}
+
+            {currentView === 'checkout' && (
+              <CheckoutView
+                cart={cart}
+                products={products}
+                orders={orders}
+                blockedDates={blockedDates}
+                selectedEventDate={selectedEventDate}
+                setSelectedEventDate={handleEventDateSelection}
+                deliverySettings={deliverySettings}
+                cms={cms}
+                currencySymbol="R"
+                onSubmitOrder={handleOrderSubmitted}
+                onBackToCatalogue={() => navigateTo('home', 'rental-collection')}
+              />
+            )}
+
+            {currentView === 'quote' && (
+              <RequestQuoteView
+                products={products}
+                onSubmitQuote={handleQuoteSubmitted}
+                onBackHome={() => navigateTo('home')}
+              />
+            )}
+
+            {currentView === 'home' && (
+              <>
+                {/* 1. HERO SECTION — CINEMATIC BACKGROUND VIDEO */}
+                <section className="hero-video-section relative overflow-hidden border-b border-sand/70">
+                  {/* Fallback image remains visible if the video is unavailable or motion is reduced. */}
+                  <img
+                    src="./product-images/table-runners.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    className="hero-video-fallback"
+                  />
+
+                  <video
+                    className="hero-video"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster="./product-images/table-runners.jpg"
+                    aria-hidden="true"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  >
+                    <source src="./videos/catering-hero.mp4" type="video/mp4" />
+                  </video>
+
+                  {/* Dark cinematic gradient keeps the existing hero copy legible. */}
+                  <div className="hero-video-overlay" aria-hidden="true"></div>
+
+                  <div className="relative z-10 max-w-7xl mx-auto min-h-[680px] sm:min-h-[760px] px-4 sm:px-6 py-20 sm:py-28 lg:py-32 flex flex-col justify-center">
+                    <div className="max-w-3xl space-y-6 animate-fade-up">
+                      <p className="text-xs uppercase tracking-[0.3em] text-ivory/85">
+                        Every Event, Big or Small, We’re Here for You!
+                      </p>
+                      <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-ivory leading-[1.05] tracking-tight">
+                        {cms.heroHeadline}
+                      </h1>
+                      <p className="font-serif italic text-2xl sm:text-3xl text-ivory/95">
+                        {cms.heroSubheadline}
+                      </p>
+                      <p className="text-sm sm:text-base text-ivory/90 leading-relaxed max-w-xl">
+                        {cms.heroDescription}
+                      </p>
+
+                      <div className="pt-4 flex flex-col sm:flex-row gap-4">
+                        <button
+                          onClick={() => navigateTo('home', 'rental-collection')}
+                          className="px-8 py-4 rounded-full bg-ivory text-espresso text-xs uppercase tracking-[0.22em] font-medium hover:bg-white transition shadow-editorial text-center"
+                        >
+                          PLACE AN ORDER
+                        </button>
+                        <button
+                          onClick={() => navigateTo('quote')}
+                          className="px-8 py-4 rounded-full border border-ivory/80 text-ivory text-xs uppercase tracking-[0.22em] font-medium hover:bg-ivory/15 transition text-center"
+                        >
+                          REQUEST A QUOTE
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-12 sm:mt-16 self-start max-w-xl bg-charcoal/45 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-ivory/25">
+                      <p className="font-serif italic text-base sm:text-lg text-ivory">
+                        “{cms.slogan}”
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 2. ABOUT US SECTION (Exact Wording — Req. 5) */}
+                <section id="about-us" className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-b border-sand/60">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div className="lg:col-span-5 order-2 lg:order-1">
+                      <div className="rounded-3xl overflow-hidden border border-sand aspect-[4/3] bg-oatmeal shadow-subtle">
+                        <img
+                          src={cms.aboutImage}
+                          alt="About A&T Hiring Services"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = getFallbackSVG('About A&T');
+                          }}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                    <div className="lg:col-span-7 order-1 lg:order-2 space-y-5">
+                      <p className="text-xs uppercase tracking-[0.28em] text-taupe">About Us</p>
+                      <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso leading-tight">
+                        {cms.aboutTitle}
+                      </h2>
+                      <p className="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                        {cms.aboutParagraph1}
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 3. OUR SERVICES SECTION */}
+                <section id="our-services" className="bg-oatmeal/35 border-b border-sand/60 py-20 sm:py-24">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                    <div className="max-w-2xl mb-12 space-y-3">
+                      <p className="text-xs uppercase tracking-[0.28em] text-taupe">Our Services</p>
+                      <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                        Thoughtful Event Hire, Tailored to Your Gathering
+                      </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                      {[
+                        {
+                          title: 'Wedding & Reception Hire',
+                          description: 'Tablescape linens, ceremonial arches, backdrops, fine glassware, and tableware for formal celebrations.'
+                        },
+                        {
+                          title: 'Private & Milestone Gatherings',
+                          description: 'Refined dinnerware, runners, and silver candle holders for intimate dinners and family occasions.'
+                        },
+                        {
+                          title: 'Architectural & Décor Styling',
+                          description: 'Backdrops, arches, plinth points, and cake stands suited to private and corporate events.'
+                        },
+                        {
+                          title: 'Flexible Drop-Off, Collection & Delivery',
+                          description: 'Free drop-off and collection options alongside optional delivery to or from your venue.'
+                        }
+                      ].map((srv, idx) => (
+                        <div key={idx} className="bg-ivory border border-sand rounded-2xl p-6 sm:p-7 space-y-3 shadow-subtle">
+                          <span className="font-serif text-2xl italic text-taupe">0{idx + 1}</span>
+                          <h3 className="font-serif text-2xl font-medium text-espresso">{srv.title}</h3>
+                          <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">{srv.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+
+                {/* 4. 20-PRODUCT RENTAL COLLECTION */}
+                <section id="rental-collection" className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-b border-sand/60">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div className="space-y-3 max-w-2xl">
+                      <p className="text-xs uppercase tracking-[0.28em] text-taupe">The Collection</p>
+                      <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                        Rental Catalogue
+                      </h2>
+                      <p className="text-sm text-charcoal/80">
+                        Choose an event date ({todaySA} or later in South Africa time) to inspect availability, then add items to your order.
+                      </p>
+                    </div>
+
+                    <div className="bg-oatmeal/60 border border-sand rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                      <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-espresso font-medium">
+                        <IconCalendar />
+                        <span>Event Date:</span>
+                      </div>
+                      <input
+                        type="date"
+                        min={todaySA}
+                        value={selectedEventDate}
+                        onChange={(e) => handleEventDateSelection(e.target.value)}
+                        className="px-3.5 py-2 rounded-xl bg-ivory border border-sand text-xs text-espresso font-medium focus:outline-none focus:border-espresso"
+                      />
+                    </div>
+                  </div>
+
+                  {dateNotice && (
+                    <div className="mb-6 p-3.5 rounded-2xl bg-oatmeal border border-espresso text-xs text-espresso">
+                      {dateNotice}
+                    </div>
+                  )}
+
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+                    <div className="flex flex-wrap gap-2">
+                      {categories.map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() => setActiveCategory(cat)}
+                          className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider transition border ${
+                            activeCategory === cat
+                              ? 'bg-espresso text-ivory border-espresso'
+                              : 'bg-oatmeal/40 text-charcoal border-sand hover:border-taupe'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="relative w-full md:w-72">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-taupe">
+                        <IconSearch />
+                      </span>
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search rental items..."
+                        className="w-full pl-10 pr-4 py-2.5 rounded-full bg-oatmeal/40 border border-sand text-xs focus:outline-none focus:border-espresso"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {filteredProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        runnerColours={runnerColours}
+                        availableStock={calculateDateAvailableStock(product, selectedEventDate, orders, blockedDates)}
+                        selectedEventDate={selectedEventDate}
+                        backdropDimensions={backdropDimensions}
+                        currencySymbol="R"
+                        onAddToOrder={handleAddToOrder}
+                      />
+                    ))}
+                  </div>
+
+                  {totalCartCount > 0 && (
+                    <div className="mt-12 p-5 sm:p-6 rounded-3xl bg-espresso text-ivory flex flex-col sm:flex-row items-center justify-between gap-4 shadow-editorial">
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-sand">
+                          {totalCartCount} {totalCartCount === 1 ? 'Item' : 'Items'} Selected
+                        </p>
+                        <p className="font-serif text-2xl">
+                          Ready to review your selection and check out?
+                        </p>
+                      </div>
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => setIsBagOpen(true)}
+                          className="px-5 py-3 rounded-full border border-sand text-xs uppercase tracking-widest hover:bg-ivory/10 transition"
+                        >
+                          Review Bag
+                        </button>
+                        <button
+                          onClick={() => navigateTo('checkout')}
+                          className="px-6 py-3 rounded-full bg-ivory text-espresso text-xs uppercase tracking-widest font-medium hover:bg-oatmeal transition"
+                        >
+                          Proceed to Checkout
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </section>
+
+                {/* 5. DIRECT WHATSAPP ENQUIRY SECTION TOWARDS BOTTOM OF HOMEPAGE (Req. 16) */}
+                <section id="whatsapp-enquiries" className="bg-oatmeal/50 border-t border-sand py-16 sm:py-20">
+                  <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+                    <p className="text-xs uppercase tracking-[0.28em] text-taupe">Direct Enquiries</p>
+                    <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                      Questions Before Placing Your Order?
+                    </h2>
+                    <p className="text-sm text-charcoal/80 max-w-xl mx-auto leading-relaxed">
+                      We would love to help you plan your event rentals. Message A&T — Hiring Services directly on WhatsApp using either of our enquiry lines below.
+                    </p>
+                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                      <a
+                        href={wa1Href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-medium hover:bg-charcoal transition shadow-subtle"
+                      >
+                        WhatsApp {cms.whatsappNumber1}
+                      </a>
+                      <a
+                        href={wa2Href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.2em] font-medium hover:bg-ivory transition"
+                      >
+                        WhatsApp {cms.whatsappNumber2}
+                      </a>
+                    </div>
+                  </div>
+                </section>
+              </>
+            )}
+          </main>
+
+          {/* FOOTER WITH TWO WHATSAPP ENQUIRY NUMBERS (Req. 7) */}
+          <footer id="contact" className="bg-espresso text-ivory">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-sand/20">
+              <div className="md:col-span-5 space-y-4">
+                <h2 className="font-serif text-3xl sm:text-4xl font-medium">A&T — Hiring Services</h2>
+                <p className="font-serif italic text-xl text-sand">“{cms.slogan}”</p>
+                <p className="text-xs text-oatmeal/80 leading-relaxed max-w-sm">
+                  Refined event rentals crafted for warm minimalism and effortless hosting.
+                </p>
+              </div>
+
+              <div className="md:col-span-4 space-y-2.5 text-xs">
+                <p className="uppercase tracking-[0.25em] text-sand font-semibold">WhatsApp Enquiries & Contact</p>
+                <p>
+                  WhatsApp 1:{' '}
+                  <a href={wa1Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
+                    {cms.whatsappNumber1}
+                  </a>
+                </p>
+                <p>
+                  WhatsApp 2:{' '}
+                  <a href={wa2Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
+                    {cms.whatsappNumber2}
+                  </a>
+                </p>
+                <p>Email: {cms.contactEmail}</p>
+                <p>Area: {cms.contactLocation}</p>
+              </div>
+
+              <div className="md:col-span-3 space-y-2.5 text-xs">
+                <p className="uppercase tracking-[0.25em] text-sand font-semibold">Navigation</p>
+                <div className="flex flex-col items-start space-y-2">
+                  <button onClick={() => navigateTo('home')} className="hover:text-sand transition">Home</button>
+                  <button onClick={() => navigateTo('home', 'rental-collection')} className="hover:text-sand transition">Rental Collection</button>
+                  <button onClick={() => navigateTo('quote')} className="hover:text-sand transition">Request a Quote</button>
+                  <button onClick={() => navigateTo('checkout')} className="hover:text-sand transition">Checkout</button>
+                  <button
+                    onClick={() => navigateTo('admin')}
+                    className="pt-2 text-sand/80 hover:text-ivory underline underline-offset-4 transition"
+                  >
+                    Private Admin Portal (/admin)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-sand/80">
+              <p>© {new Date().getFullYear()} A&T — Hiring Services. All rights reserved.</p>
+              <p>Warm Minimalism · Editorial Event Hire</p>
+            </div>
+          </footer>
+
+          <OrderBagDrawer
+            isOpen={isBagOpen}
+            onClose={() => setIsBagOpen(false)}
+            cart={cart}
+            products={products}
+            orders={orders}
+            blockedDates={blockedDates}
+            selectedEventDate={selectedEventDate}
+            deliverySettings={deliverySettings}
+            currencySymbol="R"
+            onUpdateQty={handleUpdateCartQty}
+            onRemoveItem={handleRemoveCartItem}
+            onProceedToCheckout={() => navigateTo('checkout')}
+            onBrowseCatalogue={() => navigateTo('home', 'rental-collection')}
+          />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
