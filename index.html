@@ -44,7 +44,24 @@
   <script>
     // Read-only Google Sheets bridge used by the catalogue loader below.
     window.ATGoogleSheets = {
-      isConfigured() {
+      
+isConfigured() {
+  const url = window.AT_CONFIG?.GOOGLE_APPS_SCRIPT_URL;
+
+  if (typeof url !== 'string') return false;
+
+  try {
+    const parsed = new URL(url.trim());
+
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'script.google.com' &&
+      /^\/macros\/s\/.+\/exec$/.test(parsed.pathname)
+    );
+  } catch {
+    return false;
+  }
+},
         return Boolean(
           window.AT_CONFIG &&
           typeof window.AT_CONFIG.GOOGLE_APPS_SCRIPT_URL === 'string' &&
