@@ -944,7 +944,12 @@ isConfigured() {
               ) : (
                 cart.map((item) => {
                   const liveProd = products.find((p) => p.id === item.productId);
-                  const currentPrice = liveProd ? liveProd.price : item.unitPrice;
+                  const currentPrice =
+  liveProd?.price !== null &&
+  liveProd?.price !== undefined &&
+  liveProd?.price !== ''
+    ? Number(liveProd.price)
+    : item.unitPrice;
                   const hasPrice = currentPrice !== null && currentPrice !== undefined && currentPrice !== '';
                   const maxAvail = liveProd ? calculateDateAvailableStock(liveProd, selectedEventDate) : 999;
 
@@ -2135,6 +2140,7 @@ if (Array.isArray(rows) && rows.length) {
                   const parsedPrice = rawPrice === '' || rawPrice === null || rawPrice === undefined
                     ? null
                     : Number(rawPrice);
+                  console.log('Google Sheets price:', row.name, rawPrice, parsedPrice);
                   const rawStock = row.totalStock ?? row.stockQuantity ?? row.stock;
                   const parsedStock = rawStock === '' || rawStock === null || rawStock === undefined
                     ? 0
