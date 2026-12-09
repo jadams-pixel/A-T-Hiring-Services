@@ -49,7 +49,7 @@ function getPublicProducts_() {
       image: String(r[idx['Image Path / URL']] || ''),
       hasColourOption: r[idx['Has Colour Option']] === true,
       hasSpecOption: r[idx['Has Special Spec Option']] === true,
-      specPlaceholder: String(r[idx['Spec Placeholder']] || ''),
+            specPlaceholder: String(r[idx['Spec Placeholder']] || ''),
       active: true
     }));
 }
