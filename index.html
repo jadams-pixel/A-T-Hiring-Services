@@ -38,8 +38,6 @@
       }
     };
   </script>
-  <script src="./config.js"></script>
-  <script src="./google-sheets.js"></script>
 
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -235,8 +233,22 @@
     }
 
     function isValidNonPastSADate(dateStr) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '').trim())) return false;
-      return dateStr >= getSouthAfricaTodayISO();
+      const value = String(dateStr || '').trim();
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return false;
+      }
+
+      const parsed = new Date(`${value}T00:00:00Z`);
+
+      if (
+        Number.isNaN(parsed.getTime()) ||
+        parsed.toISOString().slice(0, 10) !== value
+      ) {
+        return false;
+      }
+
+      return value >= getSouthAfricaTodayISO();
     }
 
     function formatZAWhatsAppInput(rawValue) {
@@ -811,8 +823,6 @@
       onProceedToCheckout,
       onBrowseCatalogue
     }) {
-      if (!isOpen) return null;
-
       const { itemsSubtotal, hasUnpriced } = useMemo(() => {
         let sum = 0;
         let unpriced = false;
@@ -827,6 +837,8 @@
         });
         return { itemsSubtotal: sum, hasUnpriced: unpriced };
       }, [cart, products]);
+
+      if (!isOpen) return null;
 
       const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
       const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
@@ -1002,7 +1014,6 @@
                   </button>
                 </div>
               </div>
-            )}
             )}
           </div>
         </div>
@@ -2193,22 +2204,62 @@ if (Array.isArray(rows) && rows.length) {
         setCart((prev) => {
           const existing = prev.find((i) => i.cartKey === cartKey);
           const prod = products.find((p) => p.id === newItem.productId);
-          const maxStock = prod ? calculateDateAvailableStock(prod, selectedEventDate) : 999;
+          const maxStock = prod
+            ? calculateDateAvailableStock(prod, selectedEventDate)
+            : 999;
+
+          if (maxStock <= 0) return;
+
           if (existing) {
-            return prev.map((i) =>
-              i.cartKey === cartKey ? { ...i, quantity: Math.min(maxStock, i.quantity + newItem.quantity) } : i
+            return prev.map((item) =>
+              item.cartKey === cartKey
+                ? {
+                    ...item,
+                    quantity: Math.min(
+                      maxStock,
+                      item.quantity + newItem.quantity
+                    )
+                  }
+                : item
             );
           }
-          return [...prev, { ...newItem, cartKey }];
+
+          return [
+            ...prev,
+            {
+              ...newItem,
+              quantity: Math.min(maxStock, newItem.quantity),
+              cartKey
+            }
+          ];
         });
       };
 
       const handleUpdateCartQty = (cartKey, nextQty) => {
-        if (nextQty <= 0) {
-          setCart((prev) => prev.filter((i) => i.cartKey !== cartKey));
+        const quantity = Number(nextQty);
+
+        if (!Number.isFinite(quantity) || quantity <= 0) {
+          setCart((prev) => prev.filter((item) => item.cartKey !== cartKey));
           return;
         }
-        setCart((prev) => prev.map((i) => (i.cartKey === cartKey ? { ...i, quantity: nextQty } : i)));
+
+        setCart((prev) =>
+          prev.flatMap((item) => {
+            if (item.cartKey !== cartKey) return [item];
+
+            const product = products.find((p) => p.id === item.productId);
+            const maxStock = product
+              ? calculateDateAvailableStock(product, selectedEventDate)
+              : quantity;
+
+            if (maxStock <= 0) return [];
+
+            return [{
+              ...item,
+              quantity: Math.min(Math.floor(quantity), maxStock)
+            }];
+          })
+        );
       };
 
       const handleRemoveCartItem = (cartKey) => {
