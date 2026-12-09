@@ -2021,32 +2021,28 @@
           try {
             const rows = await window.ATGoogleSheets.loadProducts();
             if (!active) return;
-            if (Array.isArray(rows) && rows.length) {
-              setProducts(rows.map((row) => ({
-                ...row,
-                id: String(row.id || row.productId || ''),
-                name: String(row.name || row.productName || ''),
-                category: String(row.category || 'Other'),
-                description: String(row.description || ''),
-                price: row.price === '' || row.price === null || row.price === undefined ? null : Number(row.price),
-                totalStock: Math.max(0, Number(row.totalStock ?? row.stockQuantity ?? 0)),
-                status: String(row.status || 'available').toLowerCase(),
-                image: String(row.image || ''),
-                hasColourOption: row.hasColourOption === true || String(row.hasColourOption).toLowerCase() === 'true',
-                setProducts(rows.map((row) => ({
-                ...row,
-                id: String(row.id || row.productId || ''),
-                name: String(row.name || row.productName || ''),
-                category: String(row.category || 'Other'),
-                description: String(row.description || ''),
-                price: row.price === '' || row.price === null || row.price === undefined ? null : Number(row.price),
-                totalStock: Math.max(0, Number(row.totalStock ?? row.stockQuantity ?? 0)),
-                status: String(row.status || 'available').toLowerCase(),
-                image: String(row.image || ''),
-                hasColourOption: row.hasColourOption === true || String(row.hasColourOption).toLowerCase() === 'true',
-                hasSpecOption: row.hasSpecOption === true || String(row.hasSpecOption).toLowerCase() === 'true',
-                specPlaceholder: String(row.specPlaceholder || '')
-              })).filter((p) => p.id && p.name && p.active !== false));
+           
+if (Array.isArray(rows) && rows.length) {
+  setProducts(rows.map((row) => ({
+    ...row,
+    id: String(row.id || row.productId || ''),
+    name: String(row.name || row.productName || ''),
+    category: String(row.category || 'Other'),
+    description: String(row.description || ''),
+    price: row.price === '' || row.price === null || row.price === undefined
+      ? null
+      : Number(row.price),
+    totalStock: Math.max(0, Number(row.totalStock ?? row.stockQuantity ?? 0)),
+    status: String(row.status || 'available').toLowerCase(),
+    image: String(row.image || ''),
+    hasColourOption: row.hasColourOption === true ||
+      String(row.hasColourOption).toLowerCase() === 'true',
+    hasSpecOption: row.hasSpecOption === true ||
+      String(row.hasSpecOption).toLowerCase() === 'true',
+    specPlaceholder: String(row.specPlaceholder || ''),
+    active: row.active !== false &&
+      String(row.active).toLowerCase() !== 'false'
+  })).filter((p) => p.id && p.name && p.active !== false));
               setProductsSourceStatus('Live catalogue connected');
             } else {
               setProductsSourceStatus('Connected, but no active products were found');
