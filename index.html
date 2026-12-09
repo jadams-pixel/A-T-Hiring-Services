@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&T — Hiring Services | Making Every Occasion Effortlessly Beautiful</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F6EFE4',
+            oatmeal: '#E8D9C5',
+            sand: '#D2BC9E',
+            taupe: '#8E735B',
+            espresso: '#472E23',
+            charcoal: '#2B2623',
+            terracotta: '#B5654B',
+            sage: '#5E7262',
+            blush: '#E5C5B5',
+            brass: '#9E7843',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(73, 56, 47, 0.08)',
+            subtle: '0 4px 20px -2px rgba(73, 56, 47, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <script src="./config.js"></script>
+  <script src="./google-sheets.js"></script>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --ivory: #F6EFE4;
+      --oatmeal: #E8D9C5;
+      --sand: #D2BC9E;
+      --taupe: #8E735B;
+      --espresso: #472E23;
+      --charcoal: #2B2623;
+      --terracotta: #B5654B;
+      --sage: #5E7262;
+      --blush: #E5C5B5;
+      --brass: #9E7843;
+    }
+
+    .warm-gradient-band {
+      background: linear-gradient(135deg, rgba(181, 101, 75, 0.09) 0%, rgba(232, 217, 197, 0.72) 52%, rgba(94, 114, 98, 0.09) 100%);
+    }
+
+    .terracotta-tint-card {
+      background: linear-gradient(180deg, rgba(229, 197, 181, 0.34) 0%, rgba(232, 217, 197, 0.58) 100%);
+    }
+
+    .sage-tint-card {
+      background: linear-gradient(180deg, rgba(94, 114, 98, 0.11) 0%, rgba(246, 239, 228, 0.92) 100%);
+    }
+
+    html, body {
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ui-interactive {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+    }
+    .ui-interactive:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .ui-interactive:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .hero-video-section {
+      isolation: isolate;
+      min-height: 680px;
+      background: #34312E;
+    }
+    .hero-video-fallback,
+    .hero-video,
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-video-fallback,
+    .hero-video {
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-video-overlay {
+      background:
+        linear-gradient(90deg, rgba(24, 21, 19, 0.78) 0%, rgba(24, 21, 19, 0.58) 48%, rgba(24, 21, 19, 0.24) 100%),
+        linear-gradient(0deg, rgba(24, 21, 19, 0.42) 0%, rgba(24, 21, 19, 0.04) 55%, rgba(24, 21, 19, 0.22) 100%);
+    }
+    @media (max-width: 640px) {
+      .hero-video-section {
+        min-height: 700px;
+      }
+      .hero-video-overlay {
+        background:
+          linear-gradient(90deg, rgba(24, 21, 19, 0.72), rgba(24, 21, 19, 0.54)),
+          linear-gradient(0deg, rgba(24, 21, 19, 0.38), rgba(24, 21, 19, 0.16));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video {
+        display: none;
+      }
+      .animate-fade-up {
+        animation: none;
+      }
+      .ui-interactive,
+      .ui-interactive:hover:not(:disabled),
+      .ui-interactive:active:not(:disabled) {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-invoice-area, #printable-invoice-area * { visibility: visible !important; }
+      #printable-invoice-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #34312E !important;
+        padding: 24px !important;
+        z-index: 99999 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal selection:bg-espresso selection:text-ivory">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    const CART_SESSION_KEY = 'at_hiring_cart_session_v2';
+    const EVENT_DATE_SESSION_KEY = 'at_hiring_event_date_session_v2';
+
+    const INITIAL_RUNNER_COLOURS = ['Gold', 'Red', 'White', 'Beige', 'Black', 'Silver'];
+
+    const INITIAL_PRODUCTS = [
+      { id: 'prod-1', name: 'Table Runners', category: 'Table Linen', description: 'Flowing, finely woven luxury table runners crafted to drape gracefully across banquet and intimate dining tables. Available in curated signature tones or custom colour requests.', price: null, totalStock: 120, status: 'available', hasColourOption: true, hasSpecOption: false, specPlaceholder: '', image: './product-images/table-runners.jpg' },
+      { id: 'prod-2', name: 'White Table Cloths', category: 'Table Linen', description: 'Crisp, heavy-weight ivory-white damask and cotton-blend tablecloths pressed to perfection for luminous, timeless tablescapes.', price: null, totalStock: 85, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/white-table-cloths.jpg' },
+      { id: 'prod-3', name: 'Black Table Cloths', category: 'Table Linen', description: 'Deep matte charcoal-black luxury table linens offering dramatic evening contrast and modern editorial elegance.', price: null, totalStock: 70, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/black-table-cloths.jpg' },
+      { id: 'prod-4', name: 'Wine Glasses', category: 'Glassware', description: 'Slender-stemmed crystal-clear wine goblets balanced for refined red and white wine service at formal receptions.', price: null, totalStock: 240, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/wine-glasses.jpg' },
+      { id: 'prod-5', name: 'Champagne Glasses', category: 'Glassware', description: 'Tall, graceful crystal flutes designed to elevate celebratory toasts and welcome drink towers.', price: null, totalStock: 220, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/champagne-glasses.jpg' },
+      { id: 'prod-6', name: 'Hiball Glasses', category: 'Glassware', description: 'Minimalist weighted highball tumblers ideal for botanical cocktails, sparkling water, and refreshment stations.', price: null, totalStock: 200, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/hiball-glasses.jpg' },
+      { id: 'prod-7', name: 'Dessert Bowls', category: 'Tableware', description: 'Delicate footed and coupe porcelain dessert bowls tailored for plated patisserie, sorbets, and petit fours.', price: null, totalStock: 180, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/dessert-bowls.jpg' },
+      { id: 'prod-8', name: 'Spoons', category: 'Tableware', description: 'Polished stainless-steel dessert and soup spoons with clean ergonomic silhouettes.', price: null, totalStock: 300, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/spoons.jpg' },
+      { id: 'prod-9', name: 'Forks', category: 'Tableware', description: 'Balanced, mirror-finished dining forks crafted to complement fine porcelain place settings.', price: null, totalStock: 300, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/forks.jpg' },
+      { id: 'prod-10', name: 'Knives', category: 'Tableware', description: 'Sleek, precision-weighted table knives offering effortless poise for multi-course plated dining.', price: null, totalStock: 300, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/knives.jpg' },
+      { id: 'prod-11', name: 'Dinner Plates', category: 'Tableware', description: 'Generously proportioned warm-white porcelain dinner plates with a subtle organic rim.', price: null, totalStock: 250, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/dinner-plates.jpg' },
+      { id: 'prod-12', name: 'Side Plates', category: 'Tableware', description: 'Refined artisan side and bread plates matching our signature porcelain dinnerware suite.', price: null, totalStock: 250, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/side-plates.jpg' },
+      { id: 'prod-13', name: 'Urn (for water)', category: 'Event Equipment & Décor', description: 'High-capacity brushed stainless thermal water urn for seamless tea, coffee, and hospitality beverage service.', price: null, totalStock: 12, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/urn-for-water.jpg' },
+      { id: 'prod-14', name: 'Ice Buckets', category: 'Event Equipment & Décor', description: 'Sculptural double-walled table ice buckets and champagne chillers keeping vintages crisp throughout service.', price: null, totalStock: 35, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/ice-buckets.jpg' },
+      { id: 'prod-15', name: 'Jugs', category: 'Event Equipment & Décor', description: 'Crystal-clear glass water and infusion pitchers with graceful pouring spouts for guest tables.', price: null, totalStock: 60, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/jugs.jpg' },
+      { id: 'prod-16', name: 'Backdrop', category: 'Event Equipment & Décor', description: 'Architectural ceremony and photo-moment backdrop frame, adaptable for linen draping, florals, or minimalist panel styling.', price: null, totalStock: 10, status: 'available', hasColourOption: false, hasSpecOption: true, specPlaceholder: 'Specify draping fabric, floral styling, or setup notes...', image: './product-images/backdrop.jpg' },
+      { id: 'prod-17', name: 'Arch', category: 'Event Equipment & Décor', description: 'Statement ceremonial arch crafted for floral installations, vows, and grand entrance framing.', price: null, totalStock: 8, status: 'available', hasColourOption: false, hasSpecOption: true, specPlaceholder: 'Specify arch shape (round/squared), floral/drape notes...', image: './product-images/arch.jpg' },
+      { id: 'prod-18', name: 'Plinths', category: 'Event Equipment & Décor', description: 'Architectural plinths and display points for elevated floral arrangements, signage, or welcome installations.', price: null, totalStock: 24, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/plinths.jpg' },
+      { id: 'prod-19', name: 'Cake Stand', category: 'Event Equipment & Décor', description: 'Elevated pedestal cake stand designed to showcase tiered celebration cakes with editorial poise.', price: null, totalStock: 15, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/cake-stand.jpg' },
+      { id: 'prod-20', name: 'Silver Candle Holders', category: 'Event Equipment & Décor', description: 'Slender tapered silver candle holders that cast a warm, intimate candlelight glow across evening tables.', price: null, totalStock: 90, status: 'available', hasColourOption: false, hasSpecOption: false, image: './product-images/silver-candle-holders.jpg' }
+    ];
+
+    const INITIAL_CMS = {
+      announcement: 'Now accepting bookings for weddings, private dinners & milestone celebrations.',
+      heroHeadline: 'A&T — Hiring Services',
+      heroSubheadline: 'A home-owned business bringing your special occasions to life.',
+      heroDescription: 'Thoughtfully selected event essentials for weddings, celebrations, private gatherings and special occasions. Browse our collection, build your order and send it directly via WhatsApp.',
+      slogan: 'A&T — Hiring Services. Making every occasion effortlessly beautiful.',
+      aboutTitle: 'Curated Calm, Timeless Gatherings',
+      aboutParagraph1: 'At A&T — Hiring Services, we believe the atmosphere of a celebration lives in its tactile details—the gentle drape of pressed linen, the clarity of fine glassware catching candlelight, and the quiet harmony of a thoughtfully composed table. Built on family values and an appreciation for warm minimalism, we bring personal care and effortless hospitality to every event. Our curated rental collection equips hosts, planners, and couples with refined essentials designed to elevate your gathering without visual clutter.',
+      aboutParagraph2: 'Every piece is carefully inspected and prepared before your event so you can focus on hosting with ease.',
+      aboutImage: './product-images/event-landscape.jpg',
+      orderingGuidanceMessage: 'Thank you for choosing A&T — Hiring Services. Please review your selected items, quantities, event date, and special instructions carefully. Choose one of our three designated WhatsApp numbers at checkout—your complete order or quote summary will be generated automatically and opened in WhatsApp for you to review and press Send.',
+      whatsappNumber1: '078 553 0459',
+      whatsappNumber2: '081 498 9310',
+      whatsappNumber3: '078 553 0459',
+      callPhoneNumber: '078 553 0459',
+      contactEmail: 'bookings@athiringservices.co.za',
+      contactLocation: 'Cape Town & Surrounds, South Africa'
+    };
+
+    const INITIAL_DELIVERY_SETTINGS = {
+      deliveryToVenueFee: 0,
+      deliveryFromVenueFee: 0
+    };
+
+    function getSouthAfricaTodayISO() {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Johannesburg',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    }
+
+    function isValidNonPastSADate(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '').trim())) return false;
+      return dateStr >= getSouthAfricaTodayISO();
+    }
+
+    function formatZAWhatsAppInput(rawValue) {
+      let cleaned = String(rawValue || '').replace(/[^\d+]/g, '');
+      if (cleaned.startsWith('+27+27')) cleaned = cleaned.replace(/^\+27\+27/, '+27');
+      if (cleaned.startsWith('0027')) cleaned = '+27' + cleaned.slice(4);
+      if (cleaned.startsWith('+27')) {
+        const rest = cleaned.slice(3).replace(/\D/g, '').replace(/^0+/, '');
+        return '+27 ' + rest;
+      }
+      if (cleaned.startsWith('27') && cleaned.length > 4) {
+        const rest = cleaned.slice(2).replace(/\D/g, '').replace(/^0+/, '');
+        return '+27 ' + rest;
+      }
+      const digitsOnly = cleaned.replace(/\D/g, '').replace(/^0+/, '');
+      return '+27 ' + digitsOnly;
+    }
+
+    function toWhatsAppInternationalDigits(formattedZA) {
+      const digits = String(formattedZA || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('27')) return digits;
+      return '27' + digits.replace(/^0+/, '');
+    }
+
+    function toTelHref(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return 'tel:';
+      const intl = digits.startsWith('27') ? digits : '27' + digits.replace(/^0+/, '');
+      return `tel:+${intl}`;
+    }
+
+    function toWaMeHref(rawPhone, prefillText = '') {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      const intl = digits.startsWith('27') ? digits : '27' + digits.replace(/^0+/, '');
+      const query = prefillText ? `?text=${encodeURIComponent(prefillText)}` : '';
+      return `https://wa.me/${intl}${query}`;
+    }
+
+    function generateRefCode(prefix = 'AT') {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const stamp = new Date().getFullYear();
+      return `${prefix}-${stamp}-${rand}`;
+    }
+
+    function formatCurrency(amount, symbol = 'R') {
+      if (amount === null || amount === undefined || isNaN(amount)) {
+        return 'Price TBD';
+      }
+      return `${symbol} ${Number(amount).toLocaleString('en-ZA', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`;
+    }
+
+    function getFallbackSVG(title = 'A&T Hiring') {
+      const encoded = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <rect width="800" height="600" fill="#E8DED0"/>
+          <rect x="32" y="32" width="736" height="536" fill="none" stroke="#D5C5B2" stroke-width="1.5"/>
+          <text x="400" y="290" font-family="Georgia, serif" font-size="28" fill="#49382F" text-anchor="middle">${title}</text>
+          <text x="400" y="330" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#A89583" text-anchor="middle">A&amp;T — HIRING SERVICES</text>
+        </svg>`
+      );
+      return `data:image/svg+xml;charset=UTF-8,${encoded}`;
+    }
+
+    function calculateDateAvailableStock(product, eventDate) {
+      if (!product) return 0;
+      if (product.status === 'unavailable' || product.status === 'out_of_stock') return 0;
+      return Math.max(0, Number(product.totalStock) || 0);
+    }
+
+    function buildWhatsAppOrderMessage({
+      referenceCode,
+      customerName,
+      customerPhone,
+      customerEmail,
+      eventType,
+      otherEventType,
+      eventDate,
+      suburb,
+      cityOrTown,
+      venueName,
+      companyName,
+      venueDetails,
+      fulfilmentMethod,
+      notes,
+      items,
+      itemsSubtotal,
+      deliveryFee,
+      estimatedTotal,
+      hasUnpriced,
+      currencySymbol = 'R'
+    }) {
+      const occasionLabel = eventType === 'Other' && otherEventType ? `Other (${otherEventType})` : eventType;
+      const lines = [
+        `*A&T — HIRING SERVICES: NEW ORDER REQUEST*`,
+        `Reference: *${referenceCode}*`,
+        ``,
+        `*Client & Event Details*`,
+        `Name: ${customerName}`,
+        `WhatsApp: ${customerPhone}`,
+        `Email: ${customerEmail}`,
+        `Occasion: ${occasionLabel}`,
+        `Event Date: ${eventDate}`,
+        `Location: ${venueName ? venueName + ', ' : ''}${suburb}, ${cityOrTown}`,
+        ...(companyName ? [`Company/Business: ${companyName}`] : []),
+        ...(venueDetails ? [`Venue/Access Notes: ${venueDetails}`] : []),
+        `Logistics: ${fulfilmentMethod}`,
+        ``,
+        `*Selected Items & Quantities*`
+      ];
+
+      items.forEach((item, idx) => {
+        const extras = [];
+        if (item.selectedColour) extras.push(`Colour: ${item.selectedColour}`);
+        if (item.customSpec) extras.push(`Notes: ${item.customSpec}`);
+        const extraStr = extras.length ? ` (${extras.join(' | ')})` : '';
+        const priceStr =
+          item.unitPrice !== null && item.unitPrice !== undefined && item.unitPrice !== ''
+            ? ` — ${formatCurrency(Number(item.unitPrice) * Number(item.quantity), currencySymbol)}`
+            : ' — Price TBD';
+        lines.push(`${idx + 1}. ${item.quantity}x ${item.name}${extraStr}${priceStr}`);
+      });
+
+      lines.push(``);
+      lines.push(`Items Subtotal: ${formatCurrency(itemsSubtotal, currencySymbol)}${hasUnpriced ? ' + TBD' : ''}`);
+      lines.push(`Delivery/Logistics Fee: ${deliveryFee > 0 ? formatCurrency(deliveryFee, currencySymbol) : 'Free'}`);
+      lines.push(`*Estimated Total: ${formatCurrency(estimatedTotal, currencySymbol)}${hasUnpriced ? ' + TBD' : ''}*`);
+      lines.push(`_(Estimate only — subject to availability & confirmation by A&T Hiring Services)_`);
+
+      if (notes && notes.trim()) {
+        lines.push(``);
+        lines.push(`*Special Instructions / Notes:*`);
+        lines.push(notes.trim());
+      }
+
+      return lines.join('\n');
+    }
+
+    function buildWhatsAppQuoteMessage({
+      referenceCode,
+      fullName,
+      email,
+      phone,
+      eventType,
+      otherEventType,
+      eventDate,
+      guestCount,
+      suburb,
+      cityOrTown,
+      venueName,
+      companyName,
+      venueDetails,
+      quoteItems,
+      quoteEstimateTotal,
+      hasQuoteUnpriced,
+      additionalDetails,
+      currencySymbol = 'R'
+    }) {
+      const occasionLabel = eventType === 'Other' && otherEventType ? `Other (${otherEventType})` : eventType;
+      const lines = [
+        `*A&T — HIRING SERVICES: QUOTATION REQUEST*`,
+        `Reference: *${referenceCode}*`,
+        ``,
+        `*Client & Event Details*`,
+        `Name: ${fullName}`,
+        `Contact: ${phone}`,
+        `Email: ${email}`,
+        `Occasion: ${occasionLabel}`,
+        `Event Date: ${eventDate}`,
+        ...(guestCount ? [`Approx. Guests: ${guestCount}`] : []),
+        `Location: ${venueName ? venueName + ', ' : ''}${suburb}, ${cityOrTown}`,
+        ...(companyName ? [`Company/Business: ${companyName}`] : []),
+        ...(venueDetails ? [`Venue/Access Notes: ${venueDetails}`] : []),
+        ``,
+        `*Requested Items & Quantities*`
+      ];
+
+      quoteItems.forEach((item, idx) => {
+        const linePrice =
+          item.estimatedLineTotal !== null && item.estimatedLineTotal !== undefined
+            ? ` — Est. ${formatCurrency(item.estimatedLineTotal, currencySymbol)}`
+            : ' — Price TBD';
+        lines.push(`${idx + 1}. ${item.quantity}x ${item.name}${linePrice}`);
+      });
+
+      lines.push(``);
+      lines.push(`*Estimated Selection Total: ${formatCurrency(quoteEstimateTotal, currencySymbol)}${hasQuoteUnpriced ? ' + TBD' : ''}*`);
+
+      if (additionalDetails && additionalDetails.trim()) {
+        lines.push(``);
+        lines.push(`*Special Instructions / Additional Details:*`);
+        lines.push(additionalDetails.trim());
+      }
+
+      return lines.join('\n');
+    }
+
+    function AnimatedNumber({ value, decimals = 0, prefix = '', suffix = '', className = '' }) {
+      const target = Number(value) || 0;
+      const [displayVal, setDisplayVal] = useState(0);
+      const ref = useRef(null);
+      const hasAnimated = useRef(false);
+
+      useEffect(() => {
+        const prefersReduced =
+          typeof window !== 'undefined' &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced) {
+          setDisplayVal(target);
+          hasAnimated.current = true;
+          return;
+        }
+
+        const el = ref.current;
+        if (!el) return;
+
+        const runAnimation = () => {
+          if (hasAnimated.current) return;
+          hasAnimated.current = true;
+          const duration = 650;
+          const startTime = performance.now();
+
+          const step = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setDisplayVal(target * eased);
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              setDisplayVal(target);
+            }
+          };
+          requestAnimationFrame(step);
+        };
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  runAnimation();
+                  observer.disconnect();
+                }
+              });
+            },
+            { threshold: 0.15 }
+          );
+          observer.observe(el);
+          return () => observer.disconnect();
+        } else {
+          runAnimation();
+        }
+      }, [target]);
+
+      const formatted = decimals > 0
+        ? displayVal.toLocaleString('en-ZA', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+        : Math.round(displayVal).toLocaleString('en-ZA');
+
+      return (
+        <span ref={ref} className={className}>
+          {prefix}{formatted}{suffix}
+        </span>
+      );
+    }
+
+    const IconBag = ({ className = 'w-5 h-5' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+      </svg>
+    );
+
+    const IconCalendar = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+      </svg>
+    );
+
+    const IconCheck = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+      </svg>
+    );
+
+    const IconClose = ({ className = 'w-5 h-5' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    );
+
+    const IconMenu = ({ className = 'w-6 h-6' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    );
+
+    const IconPhone = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+      </svg>
+    );
+
+    const IconSearch = ({ className = 'w-4 h-4' }) => (
+      <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+      </svg>
+    );
+
+    function WhatsAppNumberSelector({ numbers, selectedId, onSelect }) {
+      return (
+        <div className="space-y-2.5 pt-2 border-t border-sand">
+          <label className="block text-xs uppercase tracking-wider text-espresso font-semibold">
+            Choose Designated WhatsApp Number to Send To *
+          </label>
+          <p className="text-xs text-taupe">
+            Your complete message will open in WhatsApp for the number you select so you can review and press Send.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            {numbers.map((numObj) => {
+              const active = selectedId === numObj.id;
+              return (
+                <button
+                  key={numObj.id}
+                  type="button"
+                  onClick={() => onSelect(numObj.id)}
+                  className={`p-3.5 rounded-2xl border text-left ui-interactive ${
+                    active
+                      ? 'bg-espresso text-ivory border-espresso shadow-subtle'
+                      : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                  }`}
+                >
+                  <p className="text-[10px] uppercase tracking-widest opacity-80">{numObj.label}</p>
+                  <p className="text-sm font-semibold mt-0.5">{numObj.number}</p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function ProductCard({ product, runnerColours, availableStock, selectedEventDate, currencySymbol, onAddToOrder }) {
+      const [quantity, setQuantity] = useState(1);
+      const [selectedColour, setSelectedColour] = useState(runnerColours[0] || 'Gold');
+      const [customColour, setCustomColour] = useState('');
+      const [useCustomColour, setUseCustomColour] = useState(false);
+      const [customSpec, setCustomSpec] = useState('');
+      const [addedFeedback, setAddedFeedback] = useState(false);
+
+      const isOutOfStock = availableStock <= 0 || product.status !== 'available';
+      const hasPrice = product.price !== null && product.price !== undefined && product.price !== '';
+
+      useEffect(() => {
+        if (quantity > availableStock && availableStock > 0) {
+          setQuantity(availableStock);
+        } else if (availableStock > 0 && quantity < 1) {
+          setQuantity(1);
+        }
+      }, [availableStock]);
+
+      const handleAdd = () => {
+        if (isOutOfStock) return;
+        const safeQty = Math.min(Math.max(1, Number(quantity) || 1), availableStock);
+        const finalColour = product.hasColourOption
+          ? useCustomColour && customColour.trim()
+            ? `Custom: ${customColour.trim()}`
+            : selectedColour
+          : null;
+
+        onAddToOrder({
+          productId: product.id,
+          name: product.name,
+          category: product.category,
+          unitPrice: hasPrice ? Number(product.price) : null,
+          quantity: safeQty,
+          selectedColour: finalColour,
+          customSpec: product.hasSpecOption && customSpec.trim() ? customSpec.trim() : null,
+          image: product.image
+        });
+
+        setAddedFeedback(true);
+        setTimeout(() => setAddedFeedback(false), 1600);
+      };
+
+      return (
+        <article className="group bg-oatmeal/45 border border-sand/80 rounded-2xl overflow-hidden flex flex-col justify-between ui-interactive hover:shadow-editorial hover:border-taupe/70">
+          <div>
+            <div className="relative aspect-[4/3] overflow-hidden bg-oatmeal">
+              <img
+                src={product.image}
+                alt={product.name}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = getFallbackSVG(product.name);
+                }}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute top-3 left-3">
+                <span className="px-3 py-1 rounded-full bg-ivory/90 backdrop-blur-sm text-[10px] uppercase tracking-widest text-espresso border border-sand/60">
+                  {product.category}
+                </span>
+              </div>
+              <div className="absolute bottom-3 right-3">
+                {isOutOfStock ? (
+                  <span className="px-3 py-1 rounded-full bg-charcoal/90 text-ivory text-[11px] font-medium">
+                    {product.status === 'unavailable' ? 'Unavailable' : 'Out of Stock'}
+                  </span>
+                ) : (
+                  <span className="px-3 py-1 rounded-full bg-ivory/95 backdrop-blur-sm text-espresso text-[11px] font-medium border border-sand">
+                    <AnimatedNumber value={availableStock} /> available {selectedEventDate ? `on ${selectedEventDate}` : 'in stock'}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-serif text-2xl font-medium text-espresso leading-snug">
+                  {product.name}
+                </h3>
+                <div className="text-right shrink-0">
+                  {hasPrice ? (
+                    <div>
+                      <span className="text-sm font-semibold text-espresso">
+                        {formatCurrency(product.price, currencySymbol)}
+                      </span>
+                      <span className="block text-[10px] text-taupe uppercase tracking-wider">per item</span>
+                    </div>
+                  ) : (
+                    <span className="inline-block px-2.5 py-1 rounded-lg bg-ivory border border-sand text-[11px] font-medium text-taupe">
+                      Price TBD
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                {product.description}
+              </p>
+
+              {product.hasColourOption && (
+                <div className="pt-2 space-y-2 border-t border-sand/50">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[11px] uppercase tracking-widest text-taupe font-medium">
+                      Select Runner Colour
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setUseCustomColour(!useCustomColour)}
+                      className="text-[11px] underline text-espresso hover:text-charcoal ui-interactive"
+                    >
+                      {useCustomColour ? 'Standard Colour' : '+ Custom Colour'}
+                    </button>
+                  </div>
+
+                  {!useCustomColour ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {runnerColours.map((col) => (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() => setSelectedColour(col)}
+                          className={`px-2.5 py-1 rounded-full text-xs ui-interactive border ${
+                            selectedColour === col
+                              ? 'bg-espresso text-ivory border-espresso'
+                              : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                          }`}
+                        >
+                          {col}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <input
+                      type="text"
+                      value={customColour}
+                      onChange={(e) => setCustomColour(e.target.value)}
+                      placeholder="Enter custom colour"
+                      className="w-full px-3 py-2 rounded-xl bg-ivory border border-sand text-xs text-charcoal focus:outline-none focus:border-espresso"
+                    />
+                  )}
+                </div>
+              )}
+
+              {product.hasSpecOption && (
+                <div className="pt-2 space-y-1.5 border-t border-sand/50">
+                  <label className="block text-[11px] uppercase tracking-widest text-taupe font-medium">
+                    Special Instructions / Styling Notes
+                  </label>
+                  <input
+                    type="text"
+                    value={customSpec}
+                    onChange={(e) => setCustomSpec(e.target.value)}
+                    placeholder={product.specPlaceholder || 'Add setup or styling instructions'}
+                    className="w-full px-3 py-2 rounded-xl bg-ivory border border-sand text-xs text-charcoal focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-center gap-3">
+            <div className="flex items-center border border-sand bg-ivory rounded-full px-2 py-1">
+              <button
+                type="button"
+                disabled={isOutOfStock || quantity <= 1}
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                className="w-7 h-7 flex items-center justify-center rounded-full text-espresso hover:bg-oatmeal disabled:opacity-40 ui-interactive"
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+              <input
+                type="number"
+                min="1"
+                max={availableStock || 1}
+                disabled={isOutOfStock}
+                value={isOutOfStock ? 0 : quantity}
+                onChange={(e) => {
+                  const val = parseInt(e.target.value, 10);
+                  if (isNaN(val)) setQuantity(1);
+                  else setQuantity(Math.min(Math.max(1, val), availableStock));
+                }}
+                className="w-11 text-center bg-transparent text-xs font-medium text-charcoal focus:outline-none"
+              />
+              <button
+                type="button"
+                disabled={isOutOfStock || quantity >= availableStock}
+                onClick={() => setQuantity((q) => Math.min(availableStock, q + 1))}
+                className="w-7 h-7 flex items-center justify-center rounded-full text-espresso hover:bg-oatmeal disabled:opacity-40 ui-interactive"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              disabled={isOutOfStock}
+              onClick={handleAdd}
+              className={`flex-1 py-2.5 px-4 rounded-full text-xs uppercase tracking-widest font-medium ui-interactive flex items-center justify-center gap-2 ${
+                isOutOfStock
+                  ? 'bg-sand/50 text-taupe cursor-not-allowed'
+                  : addedFeedback
+                  ? 'bg-charcoal text-ivory'
+                  : 'bg-espresso text-ivory hover:bg-charcoal shadow-subtle'
+              }`}
+            >
+              {isOutOfStock ? 'Unavailable' : addedFeedback ? <><IconCheck /> Added</> : 'Add to Order'}
+            </button>
+          </div>
+        </article>
+      );
+    }
+
+    function OrderBagDrawer({
+      isOpen,
+      onClose,
+      cart,
+      products,
+      selectedEventDate,
+      deliverySettings,
+      currencySymbol,
+      onUpdateQty,
+      onRemoveItem,
+      onProceedToCheckout,
+      onBrowseCatalogue
+    }) {
+      if (!isOpen) return null;
+
+      const { itemsSubtotal, hasUnpriced } = useMemo(() => {
+        let sum = 0;
+        let unpriced = false;
+        cart.forEach((item) => {
+          const liveProd = products.find((p) => p.id === item.productId);
+          const effectivePrice = liveProd ? liveProd.price : item.unitPrice;
+          if (effectivePrice !== null && effectivePrice !== undefined && effectivePrice !== '') {
+            sum += Number(effectivePrice) * Number(item.quantity);
+          } else {
+            unpriced = true;
+          }
+        });
+        return { itemsSubtotal: sum, hasUnpriced: unpriced };
+      }, [cart, products]);
+
+      const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
+      const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
+
+      return (
+        <div className="fixed inset-0 z-50 flex justify-end bg-charcoal/50 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-ivory h-full shadow-2xl border-l border-sand flex flex-col justify-between animate-fade-up">
+            <div className="p-6 border-b border-sand flex items-center justify-between bg-oatmeal/40">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-taupe">Your Selection</p>
+                <h2 className="font-serif text-2xl font-semibold text-espresso">Order Builder</h2>
+              </div>
+              <button
+                onClick={onClose}
+                className="p-2 rounded-full border border-sand hover:bg-oatmeal ui-interactive"
+                aria-label="Close Order Bag"
+              >
+                <IconClose />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {selectedEventDate && (
+                <div className="px-3.5 py-2.5 rounded-xl bg-oatmeal/60 border border-sand text-xs flex items-center justify-between">
+                  <span className="text-taupe">Event Date:</span>
+                  <span className="font-medium text-espresso">{selectedEventDate}</span>
+                </div>
+              )}
+
+              {cart.length === 0 ? (
+                <div className="text-center py-16 space-y-4">
+                  <p className="font-serif text-2xl text-espresso">Your order bag is empty</p>
+                  <p className="text-xs text-taupe max-w-xs mx-auto leading-relaxed">
+                    Browse our curated table linens, glassware, tableware, and event décor to build your order.
+                  </p>
+                  <button
+                    onClick={() => { onClose(); onBrowseCatalogue(); }}
+                    className="px-6 py-2.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest hover:bg-charcoal ui-interactive"
+                  >
+                    Explore Collection
+                  </button>
+                </div>
+              ) : (
+                cart.map((item) => {
+                  const liveProd = products.find((p) => p.id === item.productId);
+                  const currentPrice = liveProd ? liveProd.price : item.unitPrice;
+                  const hasPrice = currentPrice !== null && currentPrice !== undefined && currentPrice !== '';
+                  const maxAvail = liveProd ? calculateDateAvailableStock(liveProd, selectedEventDate) : 999;
+
+                  return (
+                    <div key={item.cartKey} className="p-4 rounded-2xl bg-oatmeal/40 border border-sand/80 flex gap-3.5 items-start ui-interactive">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getFallbackSVG(item.name); }}
+                        className="w-16 h-16 rounded-xl object-cover border border-sand/60 shrink-0"
+                      />
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-serif text-lg font-medium text-espresso truncate">{item.name}</h4>
+                          <button
+                            onClick={() => onRemoveItem(item.cartKey)}
+                            className="text-[11px] text-taupe hover:text-espresso underline shrink-0 ui-interactive"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                        {item.selectedColour && <p className="text-xs text-taupe">Colour: {item.selectedColour}</p>}
+                        {item.customSpec && <p className="text-xs text-taupe truncate">Notes: {item.customSpec}</p>}
+
+                        <div className="flex items-center justify-between pt-2">
+                          <div className="flex items-center border border-sand bg-ivory rounded-full px-1.5 py-0.5">
+                            <button
+                              type="button"
+                              onClick={() => onUpdateQty(item.cartKey, item.quantity - 1)}
+                              className="w-6 h-6 text-xs text-espresso hover:bg-oatmeal rounded-full ui-interactive"
+                            >
+                              −
+                            </button>
+                            <span className="px-2.5 text-xs font-medium">{item.quantity}</span>
+                            <button
+                              type="button"
+                              disabled={item.quantity >= maxAvail}
+                              onClick={() => onUpdateQty(item.cartKey, item.quantity + 1)}
+                              className="w-6 h-6 text-xs text-espresso hover:bg-oatmeal rounded-full disabled:opacity-40 ui-interactive"
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          <div className="text-right">
+                            {hasPrice ? (
+                              <>
+                                <p className="text-xs font-semibold text-espresso">
+                                  {formatCurrency(Number(currentPrice) * item.quantity, currencySymbol)}
+                                </p>
+                                <p className="text-[10px] text-taupe">
+                                  {formatCurrency(currentPrice, currencySymbol)} each
+                                </p>
+                              </>
+                            ) : (
+                              <span className="text-[11px] text-taupe font-medium">Price TBD</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {cart.length > 0 && (
+              <div className="p-6 border-t border-sand bg-oatmeal/50 space-y-4">
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex justify-between text-charcoal/80">
+                    <span>Items Subtotal:</span>
+                    <span>
+                      <AnimatedNumber value={itemsSubtotal} decimals={2} prefix={`${currencySymbol} `} />
+                      {hasUnpriced ? ' + TBD' : ''}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-taupe text-[11px]">
+                    <span>Drop-off & Collection (Free options):</span>
+                    <span>Free</span>
+                  </div>
+                  <div className="flex justify-between text-taupe text-[11px]">
+                    <span>Delivery to Venue / Delivery from Venue:</span>
+                    <span>
+                      {deliveryToFee > 0 || deliveryFromFee > 0
+                        ? `To: ${formatCurrency(deliveryToFee, currencySymbol)} / From: ${formatCurrency(deliveryFromFee, currencySymbol)}`
+                        : 'Selected at checkout'}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between pt-2 border-t border-sand">
+                    <span className="text-sm font-medium text-charcoal">Estimated Subtotal:</span>
+                    <span className="font-serif text-2xl font-semibold text-espresso">
+                      <AnimatedNumber value={itemsSubtotal} decimals={2} prefix={`${currencySymbol} `} />
+                      {hasUnpriced ? ' + TBD' : ''}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-taupe leading-relaxed pt-1">
+                    Estimated total subject to final confirmation via WhatsApp with A&T — Hiring Services.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => { onClose(); onProceedToCheckout(); }}
+                  className="w-full py-3 px-6 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal ui-interactive shadow-subtle"
+                >
+                  Proceed to WhatsApp Checkout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function CheckoutView({
+      cart,
+      products,
+      selectedEventDate,
+      setSelectedEventDate,
+      deliverySettings,
+      cms,
+      whatsappNumbers,
+      currencySymbol = 'R',
+      onClearCart,
+      onBackToCatalogue
+    }) {
+      const todaySA = getSouthAfricaTodayISO();
+
+      const [form, setForm] = useState({
+        customerName: '',
+        customerPhone: '+27 ',
+        customerEmail: '',
+        eventType: 'Wedding',
+        otherEventType: '',
+        eventDate: selectedEventDate && isValidNonPastSADate(selectedEventDate) ? selectedEventDate : '',
+        suburb: '',
+        cityOrTown: '',
+        venueName: '',
+        companyName: '',
+        venueDetails: '',
+        fulfilmentMethod: 'Drop-off (Free)',
+        selectedWaId: whatsappNumbers[0]?.id || 'wa1',
+        notes: ''
+      });
+
+      const [errorMsg, setErrorMsg] = useState('');
+      const [preparedOrder, setPreparedOrder] = useState(null);
+
+      useEffect(() => {
+        if (selectedEventDate && isValidNonPastSADate(selectedEventDate) && !form.eventDate) {
+          setForm((prev) => ({ ...prev, eventDate: selectedEventDate }));
+        }
+      }, [selectedEventDate]);
+
+      const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
+      const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
+
+      const selectedDeliveryFee = useMemo(() => {
+        if (form.fulfilmentMethod === 'Delivery to Venue') return deliveryToFee;
+        if (form.fulfilmentMethod === 'Delivery from Venue') return deliveryFromFee;
+        return 0;
+      }, [form.fulfilmentMethod, deliveryToFee, deliveryFromFee]);
+
+      const { itemsSubtotal, hasUnpriced } = useMemo(() => {
+        let sum = 0;
+        let unpriced = false;
+        cart.forEach((item) => {
+          const prod = products.find((p) => p.id === item.productId);
+          const price = prod ? prod.price : item.unitPrice;
+          if (price !== null && price !== undefined && price !== '') {
+            sum += Number(price) * Number(item.quantity);
+          } else {
+            unpriced = true;
+          }
+        });
+        return { itemsSubtotal: sum, hasUnpriced: unpriced };
+      }, [cart, products]);
+
+      const estimatedTotal = itemsSubtotal + selectedDeliveryFee;
+
+      const handleGenerateWhatsAppOrder = (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+
+        if (cart.length === 0) {
+          setErrorMsg('Your order bag is empty. Please add rental items before continuing.');
+          return;
+        }
+        if (!isValidNonPastSADate(form.eventDate)) {
+          setErrorMsg(`Please select a valid event date on or after ${todaySA} (South Africa time).`);
+          return;
+        }
+        if (form.eventType === 'Other' && !form.otherEventType.trim()) {
+          setErrorMsg('Please specify the type of event.');
+          return;
+        }
+        const normalizedWA = toWhatsAppInternationalDigits(form.customerPhone);
+        if (normalizedWA.length < 11) {
+          setErrorMsg('Please enter a valid South African WhatsApp contact number.');
+          return;
+        }
+        if (!form.customerEmail.trim()) {
+          setErrorMsg('Please provide your email address.');
+          return;
+        }
+        if (!form.customerName.trim() || !form.suburb.trim() || !form.cityOrTown.trim()) {
+          setErrorMsg('Please complete your name, suburb, and town or city.');
+          return;
+        }
+
+        const chosenWaObj = whatsappNumbers.find((w) => w.id === form.selectedWaId) || whatsappNumbers[0];
+        const refCode = generateRefCode('AT-ORD');
+
+        const snapshottedItems = cart.map((item) => {
+          const prod = products.find((p) => p.id === item.productId);
+          const unitPrice = prod && prod.price !== null && prod.price !== '' ? Number(prod.price) : null;
+          return {
+            productId: item.productId,
+            name: item.name,
+            selectedColour: item.selectedColour || null,
+            customSpec: item.customSpec || null,
+            quantity: Number(item.quantity),
+            unitPrice
+          };
+        });
+
+        const messageText = buildWhatsAppOrderMessage({
+          referenceCode: refCode,
+          customerName: form.customerName.trim(),
+          customerPhone: `+${normalizedWA}`,
+          customerEmail: form.customerEmail.trim(),
+          eventType: form.eventType,
+          otherEventType: form.otherEventType.trim(),
+          eventDate: form.eventDate,
+          suburb: form.suburb.trim(),
+          cityOrTown: form.cityOrTown.trim(),
+          venueName: form.venueName.trim(),
+          companyName: form.companyName.trim(),
+          venueDetails: form.venueDetails.trim(),
+          fulfilmentMethod: form.fulfilmentMethod,
+          notes: form.notes.trim(),
+          items: snapshottedItems,
+          itemsSubtotal,
+          deliveryFee: selectedDeliveryFee,
+          estimatedTotal,
+          hasUnpriced,
+          currencySymbol
+        });
+
+        const waUrl = toWaMeHref(chosenWaObj.number, messageText);
+
+        setSelectedEventDate(form.eventDate);
+        setPreparedOrder({
+          referenceCode: refCode,
+          customerName: form.customerName.trim(),
+          targetWaLabel: chosenWaObj.label,
+          targetWaNumber: chosenWaObj.number,
+          messageText,
+          waUrl
+        });
+        if (onClearCart) onClearCart();
+
+        // Redirect customer to selected WhatsApp chat where they can review and press Send
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      if (preparedOrder) {
+        return (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20 animate-fade-up">
+            <div className="bg-oatmeal/50 border border-sand rounded-3xl p-6 sm:p-10 space-y-6 shadow-editorial">
+              <div className="space-y-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-espresso text-ivory text-[11px] uppercase tracking-widest">
+                  Ready for WhatsApp · {preparedOrder.referenceCode}
+                </span>
+                <h1 className="font-serif text-3xl sm:text-5xl font-medium text-espresso">
+                  Your WhatsApp Order is Ready, {preparedOrder.customerName}.
+                </h1>
+                <p className="text-sm text-charcoal/80 leading-relaxed">
+                  We generated your complete order details for <strong>{preparedOrder.targetWaLabel} ({preparedOrder.targetWaNumber})</strong>. Review the message below and tap the button if WhatsApp did not open automatically—then press <strong>Send</strong> inside WhatsApp.
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-ivory border border-sand text-xs whitespace-pre-wrap font-sans text-charcoal/90 leading-relaxed max-h-80 overflow-y-auto">
+                {preparedOrder.messageText}
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={preparedOrder.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal ui-interactive shadow-subtle"
+                >
+                  Open WhatsApp ({preparedOrder.targetWaNumber})
+                </a>
+                <button
+                  onClick={onBackToCatalogue}
+                  className="px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-widest font-medium hover:bg-ivory ui-interactive"
+                >
+                  Return to Collection
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      return (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 animate-fade-up">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.25em] text-taupe mb-2">Direct WhatsApp Ordering</p>
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                Checkout
+              </h1>
+            </div>
+            <button
+              onClick={onBackToCatalogue}
+              className="text-xs uppercase tracking-widest text-espresso underline hover:text-charcoal ui-interactive"
+            >
+              ← Continue Browsing
+            </button>
+          </div>
+
+          <div className="mb-8 p-5 rounded-2xl bg-oatmeal/60 border border-sand text-xs sm:text-sm text-charcoal/90 leading-relaxed">
+            <p className="uppercase tracking-widest text-[10px] text-taupe font-semibold mb-1">Important Ordering Information</p>
+            <p>{cms.orderingGuidanceMessage}</p>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-6 p-4 rounded-2xl bg-espresso text-ivory text-xs sm:text-sm leading-relaxed animate-fade-up">
+              {errorMsg}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <form onSubmit={handleGenerateWhatsAppOrder} className="lg:col-span-7 bg-oatmeal/45 border border-sand rounded-3xl p-6 sm:p-8 space-y-6">
+              <h2 className="font-serif text-2xl font-medium text-espresso border-b border-sand pb-3">
+                Client, Event & Venue Details
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.customerName}
+                    onChange={(e) => setForm({ ...form, customerName: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Your WhatsApp Number (+27 Default) *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={form.customerPhone}
+                    onChange={(e) => setForm({ ...form, customerPhone: formatZAWhatsAppInput(e.target.value) })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={form.customerEmail}
+                    onChange={(e) => setForm({ ...form, customerEmail: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Event Occasion *</label>
+                  <select
+                    value={form.eventType}
+                    onChange={(e) => setForm({ ...form, eventType: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  >
+                    <option value="Wedding">Wedding</option>
+                    <option value="Private Dinner / Celebration">Private Dinner / Celebration</option>
+                    <option value="Birthday / Milestone">Birthday / Milestone</option>
+                    <option value="Corporate Function">Corporate Function</option>
+                    <option value="Baby Shower / Bridal Tea">Baby Shower / Bridal Tea</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              {form.eventType === 'Other' && (
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-espresso font-medium mb-1.5">
+                    Please specify the type of event. *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.otherEventType}
+                    onChange={(e) => setForm({ ...form, otherEventType: e.target.value })}
+                    placeholder="Please specify the type of event."
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso text-sm focus:outline-none"
+                  />
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Event Date (SAST · {todaySA} or later) *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    min={todaySA}
+                    value={form.eventDate}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val && !isValidNonPastSADate(val)) {
+                        setErrorMsg(`Past dates are not allowed. Earliest available date is ${todaySA}.`);
+                        return;
+                      }
+                      setErrorMsg('');
+                      setForm({ ...form, eventDate: val });
+                      setSelectedEventDate(val);
+                    }}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                    Business or Company Name (If Applicable)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.companyName}
+                    onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+                    placeholder="For corporate or business events"
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Suburb *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.suburb}
+                    onChange={(e) => setForm({ ...form, suburb: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Town or City *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.cityOrTown}
+                    onChange={(e) => setForm({ ...form, cityOrTown: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Venue Name</label>
+                  <input
+                    type="text"
+                    value={form.venueName}
+                    onChange={(e) => setForm({ ...form, venueName: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                  Additional Venue or Location Details
+                </label>
+                <input
+                  type="text"
+                  value={form.venueDetails}
+                  onChange={(e) => setForm({ ...form, venueDetails: e.target.value })}
+                  placeholder="Gate access, parking/loading bay notes, room or marquee details"
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+
+              <div className="space-y-2 pt-2 border-t border-sand">
+                <label className="block text-xs uppercase tracking-wider text-taupe">
+                  Delivery, Drop-Off & Collection Options *
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  {[
+                    { value: 'Drop-off (Free)', label: 'Drop-off — Free', detail: 'No delivery fee' },
+                    { value: 'Collection (Free)', label: 'Collection — Free', detail: 'No collection fee' },
+                    { value: 'Delivery to Venue', label: `Delivery to the venue (+${formatCurrency(deliveryToFee, currencySymbol)})`, detail: 'Additional delivery charge' },
+                    { value: 'Delivery from Venue', label: `Delivery from the venue (+${formatCurrency(deliveryFromFee, currencySymbol)})`, detail: 'Additional return service charge' }
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setForm({ ...form, fulfilmentMethod: opt.value })}
+                      className={`p-3.5 rounded-2xl border text-left ui-interactive ${
+                        form.fulfilmentMethod === opt.value
+                          ? 'bg-espresso text-ivory border-espresso'
+                          : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                      }`}
+                    >
+                      <p className="font-semibold">{opt.label}</p>
+                      <p className={`text-[11px] mt-0.5 ${form.fulfilmentMethod === opt.value ? 'text-oatmeal' : 'text-taupe'}`}>
+                        {opt.detail}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <WhatsAppNumberSelector
+                numbers={whatsappNumbers}
+                selectedId={form.selectedWaId}
+                onSelect={(id) => setForm({ ...form, selectedWaId: id })}
+              />
+
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                  Special Instructions / Notes
+                </label>
+                <textarea
+                  rows="3"
+                  value={form.notes}
+                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  placeholder="Include setup instructions, delivery times, colour notes, or special requests..."
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                disabled={cart.length === 0}
+                className="w-full py-4 px-6 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-medium hover:bg-charcoal ui-interactive disabled:opacity-40 disabled:cursor-not-allowed shadow-editorial"
+              >
+                Generate Message & Open WhatsApp
+              </button>
+            </form>
+
+            <aside className="lg:col-span-5 bg-oatmeal/50 border border-sand rounded-3xl p-6 sm:p-8 space-y-5 lg:sticky lg:top-24">
+              <h2 className="font-serif text-2xl font-medium text-espresso border-b border-sand pb-3">
+                Estimated Order Summary
+              </h2>
+
+              <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                {cart.map((item) => {
+                  const prod = products.find((p) => p.id === item.productId);
+                  const unitPrice = prod ? prod.price : item.unitPrice;
+                  const hasPrice = unitPrice !== null && unitPrice !== undefined && unitPrice !== '';
+                  return (
+                    <div key={item.cartKey} className="flex justify-between items-start gap-3 text-xs border-b border-sand/50 pb-3">
+                      <div>
+                        <p className="font-medium text-charcoal">{item.quantity} × {item.name}</p>
+                        {item.selectedColour && <p className="text-taupe">Colour: {item.selectedColour}</p>}
+                        {item.customSpec && <p className="text-taupe">{item.customSpec}</p>}
+                      </div>
+                      <div className="text-right shrink-0">
+                        {hasPrice ? (
+                          <p className="font-semibold text-espresso">
+                            {formatCurrency(Number(unitPrice) * item.quantity, currencySymbol)}
+                          </p>
+                        ) : (
+                          <span className="text-taupe">Price TBD</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2 space-y-2 text-xs">
+                <div className="flex justify-between text-charcoal/80">
+                  <span>Items Subtotal:</span>
+                  <span><AnimatedNumber value={itemsSubtotal} decimals={2} prefix={`${currencySymbol} `} /></span>
+                </div>
+                <div className="flex justify-between text-charcoal/80">
+                  <span>{form.fulfilmentMethod}:</span>
+                  <span>{selectedDeliveryFee > 0 ? formatCurrency(selectedDeliveryFee, currencySymbol) : 'Free'}</span>
+                </div>
+                <div className="flex justify-between items-baseline pt-2 border-t border-sand">
+                  <span className="text-xs uppercase tracking-wider text-taupe">Estimated Total</span>
+                  <span className="font-serif text-3xl font-semibold text-espresso">
+                    <AnimatedNumber value={estimatedTotal} decimals={2} prefix={`${currencySymbol} `} />
+                    {hasUnpriced ? ' + TBD' : ''}
+                  </span>
+                </div>
+                <p className="text-[11px] text-taupe leading-relaxed bg-ivory/80 p-3.5 rounded-xl border border-sand/70">
+                  Your order details will open directly in WhatsApp so you can review everything and press Send.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      );
+    }
+
+    function RequestQuoteView({ products, cms, whatsappNumbers, currencySymbol = 'R', onBackHome }) {
+      const todaySA = getSouthAfricaTodayISO();
+      const [form, setForm] = useState({
+        fullName: '',
+        email: '',
+        phone: '+27 ',
+        eventType: 'Wedding',
+        otherEventType: '',
+        eventDate: '',
+        suburb: '',
+        cityOrTown: '',
+        venueName: '',
+        companyName: '',
+        venueDetails: '',
+        guestCount: '',
+        selectedWaId: whatsappNumbers[0]?.id || 'wa1',
+        additionalDetails: ''
+      });
+
+      const [itemQuantities, setItemQuantities] = useState({});
+      const [errorMsg, setErrorMsg] = useState('');
+      const [preparedQuote, setPreparedQuote] = useState(null);
+
+      const callNumber = cms.callPhoneNumber || whatsappNumbers[0]?.number || '078 553 0459';
+
+      const selectedQuoteItems = useMemo(() => {
+        return products
+          .filter((p) => (Number(itemQuantities[p.id]) || 0) > 0)
+          .map((p) => {
+            const qty = Math.max(1, Number(itemQuantities[p.id]) || 1);
+            const hasPrice = p.price !== null && p.price !== undefined && p.price !== '';
+            const unitPrice = hasPrice ? Number(p.price) : null;
+            return {
+              productId: p.id,
+              name: p.name,
+              category: p.category,
+              quantity: qty,
+              maxStock: Number(p.totalStock) || 999,
+              unitPrice,
+              estimatedLineTotal: unitPrice !== null ? unitPrice * qty : null
+            };
+          });
+      }, [products, itemQuantities]);
+
+      const { quoteEstimateTotal, hasQuoteUnpriced } = useMemo(() => {
+        let sum = 0;
+        let unpriced = false;
+        selectedQuoteItems.forEach((it) => {
+          if (it.estimatedLineTotal !== null) {
+            sum += it.estimatedLineTotal;
+          } else {
+            unpriced = true;
+          }
+        });
+        return { quoteEstimateTotal: sum, hasQuoteUnpriced: unpriced };
+      }, [selectedQuoteItems]);
+
+      const toggleQuoteItem = (prod) => {
+        setItemQuantities((prev) => {
+          const current = Number(prev[prod.id]) || 0;
+          const next = { ...prev };
+          if (current > 0) {
+            delete next[prod.id];
+          } else {
+            next[prod.id] = 1;
+          }
+          return next;
+        });
+      };
+
+      const setQuoteItemQty = (prodId, nextQty, maxStock = 999) => {
+        setItemQuantities((prev) => {
+          const next = { ...prev };
+          const parsed = parseInt(nextQty, 10);
+          if (isNaN(parsed) || parsed <= 0) {
+            delete next[prodId];
+          } else {
+            const cap = maxStock > 0 ? Math.min(parsed, maxStock) : parsed;
+            next[prodId] = cap;
+          }
+          return next;
+        });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+
+        if (!isValidNonPastSADate(form.eventDate)) {
+          setErrorMsg(`Please choose an event date on or after ${todaySA} (South Africa time).`);
+          return;
+        }
+        if (form.eventType === 'Other' && !form.otherEventType.trim()) {
+          setErrorMsg('Please specify the type of event.');
+          return;
+        }
+        if (selectedQuoteItems.length === 0) {
+          setErrorMsg('Please select at least one item and specify its quantity for your quotation.');
+          return;
+        }
+
+        const normalizedWA = toWhatsAppInternationalDigits(form.phone);
+        const chosenWaObj = whatsappNumbers.find((w) => w.id === form.selectedWaId) || whatsappNumbers[0];
+        const refCode = generateRefCode('AT-QTE');
+
+        const messageText = buildWhatsAppQuoteMessage({
+          referenceCode: refCode,
+          fullName: form.fullName.trim(),
+          email: form.email.trim(),
+          phone: normalizedWA ? `+${normalizedWA}` : form.phone,
+          eventType: form.eventType,
+          otherEventType: form.otherEventType.trim(),
+          eventDate: form.eventDate,
+          guestCount: form.guestCount,
+          suburb: form.suburb.trim(),
+          cityOrTown: form.cityOrTown.trim(),
+          venueName: form.venueName.trim(),
+          companyName: form.companyName.trim(),
+          venueDetails: form.venueDetails.trim(),
+          quoteItems: selectedQuoteItems,
+          quoteEstimateTotal,
+          hasQuoteUnpriced,
+          additionalDetails: form.additionalDetails.trim(),
+          currencySymbol
+        });
+
+        const waUrl = toWaMeHref(chosenWaObj.number, messageText);
+
+        setPreparedQuote({
+          referenceCode: refCode,
+          fullName: form.fullName.trim(),
+          targetWaLabel: chosenWaObj.label,
+          targetWaNumber: chosenWaObj.number,
+          messageText,
+          waUrl
+        });
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      if (preparedQuote) {
+        return (
+          <section className="max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-fade-up">
+            <div className="bg-oatmeal/50 border border-sand rounded-3xl p-8 sm:p-12 space-y-6 shadow-editorial">
+              <div className="text-center space-y-2">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-espresso text-ivory text-[11px] uppercase tracking-widest">
+                  Reference: {preparedQuote.referenceCode}
+                </span>
+                <h1 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                  Quote Message Ready
+                </h1>
+                <p className="text-sm text-charcoal/85 leading-relaxed max-w-lg mx-auto">
+                  Thank you, <strong>{preparedQuote.fullName}</strong>. Your quote message has been prepared for <strong>{preparedQuote.targetWaLabel} ({preparedQuote.targetWaNumber})</strong>. Review it below and press <strong>Send</strong> in WhatsApp.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-ivory border border-sand text-xs whitespace-pre-wrap text-charcoal/90 leading-relaxed max-h-72 overflow-y-auto">
+                {preparedQuote.messageText}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <a
+                  href={preparedQuote.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal ui-interactive text-center"
+                >
+                  Open WhatsApp ({preparedQuote.targetWaNumber})
+                </a>
+                <a
+                  href={toTelHref(callNumber)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-espresso text-espresso text-xs uppercase tracking-widest font-medium hover:bg-ivory ui-interactive"
+                >
+                  <IconPhone />
+                  Call {callNumber}
+                </a>
+              </div>
+
+              <div className="text-center pt-2">
+                <button
+                  onClick={onBackHome}
+                  className="text-xs uppercase tracking-widest text-taupe hover:text-espresso underline ui-interactive"
+                >
+                  Return to Homepage
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      return (
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 animate-fade-up">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+            <p className="text-xs uppercase tracking-[0.28em] text-taupe">Bespoke Pricing & Consultation</p>
+            <h1 className="font-serif text-4xl sm:text-6xl font-medium text-espresso">Request a Quote</h1>
+            <p className="text-sm text-charcoal/80">
+              Select the items, exact quantities, and special instructions you want quoted, then choose one of our three designated WhatsApp numbers to send your quote request.
+            </p>
+          </div>
+
+          <div className="mb-8 bg-oatmeal/60 border border-sand rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1 text-xs">
+              <p className="uppercase tracking-widest text-[10px] text-taupe font-semibold">
+                Prefer Speaking to Someone?
+              </p>
+              <p className="text-sm font-medium text-espresso">
+                Call A&T — Hiring Services directly on <span className="font-semibold">{callNumber}</span>
+              </p>
+              <p className="text-taupe">
+                Designated WhatsApp lines: {whatsappNumbers.map((w, i) => (
+                  <span key={w.id}>
+                    <strong className="text-charcoal">{w.number}</strong>
+                    {i < whatsappNumbers.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
+              </p>
+            </div>
+
+            <a
+              href={toTelHref(callNumber)}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal ui-interactive shrink-0 shadow-subtle"
+            >
+              <IconPhone />
+              Call {callNumber}
+            </a>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-6 p-4 rounded-2xl bg-espresso text-ivory text-xs sm:text-sm animate-fade-up">{errorMsg}</div>
+          )}
+
+          <form onSubmit={handleSubmit} className="bg-oatmeal/45 border border-sand rounded-3xl p-6 sm:p-10 space-y-8 shadow-subtle">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Full Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.fullName}
+                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Email Address *</label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Your Contact Number (+27) *</label>
+                <input
+                  type="tel"
+                  required
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: formatZAWhatsAppInput(e.target.value) })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Event Occasion *</label>
+                <select
+                  value={form.eventType}
+                  onChange={(e) => setForm({ ...form, eventType: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                >
+                  <option value="Wedding">Wedding</option>
+                  <option value="Private Gathering">Private Gathering</option>
+                  <option value="Birthday / Celebration">Birthday / Celebration</option>
+                  <option value="Corporate Event">Corporate Event</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Event Date (SAST) *</label>
+                <input
+                  type="date"
+                  required
+                  min={todaySA}
+                  value={form.eventDate}
+                  onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Approx. Guests</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={form.guestCount}
+                  onChange={(e) => setForm({ ...form, guestCount: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+                />
+              </div>
+            </div>
+
+            {form.eventType === 'Other' && (
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-espresso font-medium mb-1.5">
+                  Please specify the type of event. *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.otherEventType}
+                  onChange={(e) => setForm({ ...form, otherEventType: e.target.value })}
+                  placeholder="Please specify the type of event."
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso text-sm"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Suburb *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.suburb}
+                  onChange={(e) => setForm({ ...form, suburb: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Town or City *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.cityOrTown}
+                  onChange={(e) => setForm({ ...form, cityOrTown: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Venue Name</label>
+                <input
+                  type="text"
+                  value={form.venueName}
+                  onChange={(e) => setForm({ ...form, venueName: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Business / Company</label>
+                <input
+                  type="text"
+                  value={form.companyName}
+                  onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">Additional Venue or Location Details</label>
+              <input
+                type="text"
+                value={form.venueDetails}
+                onChange={(e) => setForm({ ...form, venueDetails: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm"
+              />
+            </div>
+
+            <div className="space-y-4 pt-4 border-t border-sand">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-espresso font-semibold">
+                    Select Items & Exact Quantities to Quote *
+                  </label>
+                  <p className="text-xs text-taupe mt-0.5">
+                    Toggle an item to include it, then adjust how many you would like quoted using − / + or typing a quantity.
+                  </p>
+                </div>
+                <span className="text-xs font-medium text-espresso">
+                  <AnimatedNumber value={selectedQuoteItems.length} /> item(s) selected
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {products.map((p) => {
+                  const qty = Number(itemQuantities[p.id]) || 0;
+                  const active = qty > 0;
+                  const hasPrice = p.price !== null && p.price !== undefined && p.price !== '';
+                  const lineEst = hasPrice ? Number(p.price) * qty : null;
+
+                  return (
+                    <div
+                      key={p.id}
+                      className={`p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+                        active ? 'bg-ivory border-espresso shadow-subtle' : 'bg-ivory/60 border-sand'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleQuoteItem(p)}
+                        className="flex items-center gap-3 text-left flex-1 min-w-0 ui-interactive"
+                      >
+                        <span
+                          className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                            active ? 'bg-espresso border-espresso text-ivory' : 'border-taupe bg-ivory'
+                          }`}
+                        >
+                          {active && <IconCheck className="w-3.5 h-3.5" />}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-xs sm:text-sm font-medium text-espresso truncate">{p.name}</p>
+                          <p className="text-[11px] text-taupe">
+                            {hasPrice ? `${formatCurrency(p.price, currencySymbol)} each` : 'Price TBD'}
+                            {active && lineEst !== null ? ` · Est: ${formatCurrency(lineEst, currencySymbol)}` : ''}
+                          </p>
+                        </div>
+                      </button>
+
+                      {active ? (
+                        <div className="flex items-center border border-sand bg-oatmeal/50 rounded-full px-1.5 py-0.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setQuoteItemQty(p.id, qty - 1, p.totalStock)}
+                            className="w-6 h-6 text-xs text-espresso hover:bg-oatmeal rounded-full ui-interactive"
+                            aria-label={`Decrease quote quantity for ${p.name}`}
+                          >
+                            −
+                          </button>
+                          <input
+                            type="number"
+                            min="1"
+                            max={p.totalStock || 999}
+                            value={qty}
+                            onChange={(e) => setQuoteItemQty(p.id, e.target.value, p.totalStock)}
+                            className="w-11 text-center bg-transparent text-xs font-semibold text-espresso focus:outline-none"
+                            aria-label={`Quote quantity for ${p.name}`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setQuoteItemQty(p.id, qty + 1, p.totalStock)}
+                            className="w-6 h-6 text-xs text-espresso hover:bg-oatmeal rounded-full ui-interactive"
+                            aria-label={`Increase quote quantity for ${p.name}`}
+                          >
+                            +
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => toggleQuoteItem(p)}
+                          className="px-3 py-1 rounded-full border border-sand text-[11px] uppercase tracking-wider text-espresso hover:bg-oatmeal ui-interactive shrink-0"
+                        >
+                          + Select
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {selectedQuoteItems.length > 0 && (
+                <div className="p-4 rounded-2xl bg-ivory border border-sand flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div>
+                    <span className="text-taupe">Estimated Selection Total: </span>
+                    <strong className="font-serif text-xl text-espresso">
+                      <AnimatedNumber value={quoteEstimateTotal} decimals={2} prefix={`${currencySymbol} `} />
+                      {hasQuoteUnpriced ? ' + TBD' : ''}
+                    </strong>
+                  </div>
+                  <span className="text-[11px] text-taupe">
+                    Items with Price TBD will be priced in your quotation.
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <WhatsAppNumberSelector
+              numbers={whatsappNumbers}
+              selectedId={form.selectedWaId}
+              onSelect={(id) => setForm({ ...form, selectedWaId: id })}
+            />
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-taupe mb-1.5">
+                Special Instructions / Additional Details
+              </label>
+              <textarea
+                rows="3"
+                value={form.additionalDetails}
+                onChange={(e) => setForm({ ...form, additionalDetails: e.target.value })}
+                placeholder="Share colour preferences, styling notes, setup requests, or any questions..."
+                className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
+              ></textarea>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="submit"
+                className="px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] font-medium hover:bg-charcoal ui-interactive shadow-subtle"
+              >
+                Generate Quote & Open WhatsApp
+              </button>
+
+              <a
+                href={toTelHref(callNumber)}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
+              >
+                <IconPhone />
+                Call Directly ({callNumber})
+              </a>
+            </div>
+          </form>
+        </section>
+      );
+    }
+
+    function App() {
+      const todaySA = getSouthAfricaTodayISO();
+
+      const [products, setProducts] = useState(INITIAL_PRODUCTS);
+      const [productsSourceStatus, setProductsSourceStatus] = useState('Using starter catalogue');
+      const [runnerColours] = useState(INITIAL_RUNNER_COLOURS);
+
+      // Load the live catalogue from the Google Sheets Apps Script endpoint.
+      useEffect(() => {
+        let active = true;
+        const loadCatalogue = async () => {
+          if (!window.ATGoogleSheets || !window.ATGoogleSheets.isConfigured()) {
+            if (active) setProductsSourceStatus('Spreadsheet not connected yet — using starter catalogue');
+            return;
+          }
+          try {
+            const rows = await window.ATGoogleSheets.loadProducts();
+            if (!active) return;
+            if (Array.isArray(rows) && rows.length) {
+              setProducts(rows.map((row) => ({
+                ...row,
+                id: String(row.id || row.productId || ''),
+                name: String(row.name || row.productName || ''),
+                category: String(row.category || 'Other'),
+                description: String(row.description || ''),
+                price: row.price === '' || row.price === null || row.price === undefined ? null : Number(row.price),
+                totalStock: Math.max(0, Number(row.totalStock ?? row.stockQuantity ?? 0)),
+                status: String(row.status || 'available').toLowerCase(),
+                image: String(row.image || ''),
+                hasColourOption: row.hasColourOption === true || String(row.hasColourOption).toLowerCase() === 'true',
+                hasSpecOption: row.hasSpecOption === true || String(row.hasSpecOption).toLowerCase() === 'true',
+                specPlaceholder: String(row.specPlaceholder || '')
+              })).filter((p) => p.id && p.name && p.active !== false);
+              setProductsSourceStatus('Live catalogue connected');
+            } else {
+              setProductsSourceStatus('Connected, but no active products were found');
+            }
+          } catch (error) {
+            console.error('Google Sheets catalogue load failed:', error);
+            if (active) setProductsSourceStatus('Could not load spreadsheet — showing starter catalogue');
+          }
+        };
+        loadCatalogue();
+        const refreshId = window.setInterval(loadCatalogue, 60000);
+        return () => { active = false; window.clearInterval(refreshId); };
+      }, []);
+      const [cms] = useState(INITIAL_CMS);
+      const [deliverySettings] = useState(INITIAL_DELIVERY_SETTINGS);
+
+      const whatsappNumbers = useMemo(() => {
+        if (Array.isArray(window.AT_WHATSAPP_NUMBERS) && window.AT_WHATSAPP_NUMBERS.length >= 3) {
+          return window.AT_WHATSAPP_NUMBERS.slice(0, 3);
+        }
+        return [
+          { id: 'wa1', label: 'WhatsApp Line 1', number: cms.whatsappNumber1 || '078 553 0459' },
+          { id: 'wa2', label: 'WhatsApp Line 2', number: cms.whatsappNumber2 || '081 498 9310' },
+          { id: 'wa3', label: 'WhatsApp Line 3', number: cms.whatsappNumber3 || cms.whatsappNumber1 || '078 553 0459' }
+        ];
+      }, [cms]);
+
+      const [cart, setCart] = useState(() => {
+        try {
+          const raw = sessionStorage.getItem(CART_SESSION_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      });
+
+      const [selectedEventDate, setSelectedEventDate] = useState(() => {
+        try {
+          const saved = sessionStorage.getItem(EVENT_DATE_SESSION_KEY) || '';
+          return isValidNonPastSADate(saved) ? saved : '';
+        } catch {
+          return '';
+        }
+      });
+
+      const [currentView, setCurrentView] = useState('home');
+      const [isBagOpen, setIsBagOpen] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [activeCategory, setActiveCategory] = useState('All');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [dateNotice, setDateNotice] = useState('');
+
+      useEffect(() => {
+        try {
+          sessionStorage.setItem(CART_SESSION_KEY, JSON.stringify(cart));
+        } catch {}
+      }, [cart]);
+
+      useEffect(() => {
+        try {
+          if (selectedEventDate && isValidNonPastSADate(selectedEventDate)) {
+            sessionStorage.setItem(EVENT_DATE_SESSION_KEY, selectedEventDate);
+          } else {
+            sessionStorage.removeItem(EVENT_DATE_SESSION_KEY);
+          }
+        } catch {}
+      }, [selectedEventDate]);
+
+      const navigateTo = (view, sectionId = null) => {
+        setCurrentView(view);
+        setMobileMenuOpen(false);
+        if (sectionId) {
+          setTimeout(() => {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      const handleEventDateSelection = (val) => {
+        if (!val) {
+          setSelectedEventDate('');
+          setDateNotice('');
+          return;
+        }
+        if (!isValidNonPastSADate(val)) {
+          setSelectedEventDate('');
+          setDateNotice(`Past dates are disabled. Please choose ${todaySA} or a later date (SAST).`);
+          return;
+        }
+        setDateNotice('');
+        setSelectedEventDate(val);
+      };
+
+      const handleAddToOrder = (newItem) => {
+        const cartKey = `${newItem.productId}::${newItem.selectedColour || ''}::${newItem.customSpec || ''}`;
+        setCart((prev) => {
+          const existing = prev.find((i) => i.cartKey === cartKey);
+          const prod = products.find((p) => p.id === newItem.productId);
+          const maxStock = prod ? calculateDateAvailableStock(prod, selectedEventDate) : 999;
+          if (existing) {
+            return prev.map((i) =>
+              i.cartKey === cartKey ? { ...i, quantity: Math.min(maxStock, i.quantity + newItem.quantity) } : i
+            );
+          }
+          return [...prev, { ...newItem, cartKey }];
+        });
+      };
+
+      const handleUpdateCartQty = (cartKey, nextQty) => {
+        if (nextQty <= 0) {
+          setCart((prev) => prev.filter((i) => i.cartKey !== cartKey));
+          return;
+        }
+        setCart((prev) => prev.map((i) => (i.cartKey === cartKey ? { ...i, quantity: nextQty } : i)));
+      };
+
+      const handleRemoveCartItem = (cartKey) => {
+        setCart((prev) => prev.filter((i) => i.cartKey !== cartKey));
+      };
+
+      const handleClearCart = () => {
+        setCart([]);
+        try { sessionStorage.removeItem(CART_SESSION_KEY); } catch {}
+      };
+
+      const totalCartCount = useMemo(
+        () => cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0),
+        [cart]
+      );
+
+      const totalStockUnits = useMemo(
+        () => products.reduce((sum, p) => sum + (Number(p.totalStock) || 0), 0),
+        [products]
+      );
+
+      const categories = ['All', 'Table Linen', 'Glassware', 'Tableware', 'Event Equipment & Décor'];
+      const filteredProducts = useMemo(() => {
+        return products.filter((p) => {
+          const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+      }, [products, activeCategory, searchQuery]);
+
+      const wa1Href = toWaMeHref(whatsappNumbers[0].number, 'Hello A&T — Hiring Services, I have an enquiry before placing an order.');
+      const wa2Href = toWaMeHref(whatsappNumbers[1].number, 'Hello A&T — Hiring Services, I have an enquiry before placing an order.');
+      const wa3Href = toWaMeHref(whatsappNumbers[2].number, 'Hello A&T — Hiring Services, I have an enquiry before placing an order.');
+
+      return (
+        <div className="min-h-screen flex flex-col bg-ivory text-charcoal overflow-x-hidden">
+          {cms.announcement && (
+            <div className="bg-espresso text-ivory text-[11px] tracking-[0.18em] uppercase text-center py-2.5 px-4">
+              {cms.announcement}
+            </div>
+          )}
+
+          <header className="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-sand/70">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+              <button onClick={() => navigateTo('home')} className="text-left focus:outline-none ui-interactive">
+                <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-espresso block leading-none">
+                  A&T
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.32em] text-taupe block mt-0.5">
+                  Hiring Services
+                </span>
+              </button>
+
+              <nav className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-charcoal/85">
+                <button onClick={() => navigateTo('home')} className="hover:text-espresso ui-interactive">
+                  Home
+                </button>
+                <button onClick={() => navigateTo('home', 'about-us')} className="hover:text-espresso ui-interactive">
+                  About Us
+                </button>
+                <button onClick={() => navigateTo('home', 'rental-collection')} className="hover:text-espresso ui-interactive">
+                  Rental Collection
+                </button>
+                <button onClick={() => navigateTo('home', 'our-services')} className="hover:text-espresso ui-interactive">
+                  Our Services
+                </button>
+                <button onClick={() => navigateTo('quote')} className="hover:text-espresso ui-interactive">
+                  Request a Quote
+                </button>
+              </nav>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIsBagOpen(true)}
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-oatmeal/75 hover:bg-oatmeal border border-sand text-espresso text-xs uppercase tracking-widest font-medium ui-interactive"
+                  aria-label="Open Order Bag"
+                >
+                  <IconBag />
+                  <span className="hidden sm:inline">Order</span>
+                  <span className="px-2 py-0.5 rounded-full bg-espresso text-ivory text-[11px] font-semibold">
+                    <AnimatedNumber value={totalCartCount} />
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="lg:hidden p-2.5 rounded-full border border-sand text-espresso ui-interactive"
+                  aria-label="Toggle Menu"
+                >
+                  {mobileMenuOpen ? <IconClose /> : <IconMenu />}
+                </button>
+              </div>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="lg:hidden bg-ivory border-b border-sand px-6 py-6 space-y-4 text-xs uppercase tracking-[0.2em] animate-fade-up">
+                <button onClick={() => navigateTo('home')} className="block w-full text-left py-1.5">Home</button>
+                <button onClick={() => navigateTo('home', 'about-us')} className="block w-full text-left py-1.5">About Us</button>
+                <button onClick={() => navigateTo('home', 'rental-collection')} className="block w-full text-left py-1.5">Rental Collection</button>
+                <button onClick={() => navigateTo('home', 'our-services')} className="block w-full text-left py-1.5">Our Services</button>
+                <button onClick={() => navigateTo('quote')} className="block w-full text-left py-1.5 text-espresso font-semibold">Request a Quote</button>
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {currentView === 'checkout' && (
+              <CheckoutView
+                cart={cart}
+                products={products}
+                selectedEventDate={selectedEventDate}
+                setSelectedEventDate={handleEventDateSelection}
+                deliverySettings={deliverySettings}
+                cms={cms}
+                whatsappNumbers={whatsappNumbers}
+                currencySymbol="R"
+                onClearCart={handleClearCart}
+                onBackToCatalogue={() => navigateTo('home', 'rental-collection')}
+              />
+            )}
+
+            {currentView === 'quote' && (
+              <RequestQuoteView
+                products={products}
+                cms={cms}
+                whatsappNumbers={whatsappNumbers}
+                currencySymbol="R"
+                onBackHome={() => navigateTo('home')}
+              />
+            )}
+
+            {currentView === 'home' && (
+              <>
+                <section className="hero-video-section relative overflow-hidden border-b border-sand/70">
+                  <img
+                    src="./product-images/table-runners.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    className="hero-video-fallback"
+                  />
+
+                  <video
+                    className="hero-video"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster="./product-images/table-runners.jpg"
+                    aria-hidden="true"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  >
+                    <source src="./videos/catering-hero.mp4" type="video/mp4" />
+                  </video>
+
+                  <div className="hero-video-overlay" aria-hidden="true"></div>
+
+                  <div className="relative z-10 max-w-7xl mx-auto min-h-[680px] sm:min-h-[760px] px-4 sm:px-6 py-20 sm:py-28 lg:py-32 flex flex-col justify-center">
+                    <div className="max-w-3xl space-y-6 animate-fade-up">
+                      <p className="text-xs uppercase tracking-[0.3em] text-ivory/85">
+                        Every Event, Big or Small, We’re Here for You!
+                      </p>
+                      <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-ivory leading-[1.05] tracking-tight">
+                        {cms.heroHeadline}
+                      </h1>
+                      <p className="font-serif italic text-2xl sm:text-3xl text-ivory/95">
+                        {cms.heroSubheadline}
+                      </p>
+                      <p className="text-sm sm:text-base text-ivory/90 leading-relaxed max-w-xl">
+                        {cms.heroDescription}
+                      </p>
+
+                      <div className="pt-4 flex flex-col sm:flex-row gap-4">
+                        <button
+                          onClick={() => navigateTo('home', 'rental-collection')}
+                          className="px-8 py-4 rounded-full bg-terracotta text-ivory text-xs uppercase tracking-[0.22em] font-medium hover:bg-espresso ui-interactive shadow-editorial text-center"
+                        >
+                          PLACE AN ORDER
+                        </button>
+                        <button
+                          onClick={() => navigateTo('quote')}
+                          className="px-8 py-4 rounded-full bg-ivory/95 text-espresso text-xs uppercase tracking-[0.22em] font-medium hover:bg-oatmeal ui-interactive shadow-subtle text-center"
+                        >
+                          REQUEST A QUOTE
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-12 sm:mt-16 self-start max-w-xl bg-charcoal/45 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-ivory/25 animate-fade-up">
+                      <p className="font-serif italic text-base sm:text-lg text-ivory">
+                        “{cms.slogan}”
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                <section className="warm-gradient-band border-b border-sand/80 py-8">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-3 gap-4 text-center">
+                    <div className="space-y-1">
+                      <p className="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+                        <AnimatedNumber value={products.length} />
+                      </p>
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-taupe">Curated Hire Lines</p>
+                    </div>
+                    <div className="space-y-1">
+                      <p className="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+                        <AnimatedNumber value={totalStockUnits} suffix="+" />
+                      </p>
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-taupe">Event Pieces Available</p>
+                    </div>
+                    <div className="space-y-1">
+                      <p className="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+                        <AnimatedNumber value={3} />
+                      </p>
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-taupe">WhatsApp Enquiry Lines</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="about-us" className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-b border-sand/60">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div className="lg:col-span-5 order-2 lg:order-1">
+                      <div className="rounded-3xl overflow-hidden border border-sand aspect-[4/3] bg-oatmeal shadow-subtle ui-interactive">
+                        <img
+                          src={cms.aboutImage}
+                          alt="About A&T Hiring Services"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = getFallbackSVG('About A&T');
+                          }}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                    <div className="lg:col-span-7 order-1 lg:order-2 space-y-5 animate-fade-up">
+                      <p className="text-xs uppercase tracking-[0.28em] text-taupe">About Us</p>
+                      <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso leading-tight">
+                        {cms.aboutTitle}
+                      </h2>
+                      <p className="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                        {cms.aboutParagraph1}
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="our-services" className="warm-gradient-band border-b border-sand/70 py-20 sm:py-24">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                    <div className="max-w-2xl mb-12 space-y-3">
+                      <p className="text-xs uppercase tracking-[0.28em] text-taupe">Our Services</p>
+                      <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                        Thoughtful Event Hire, Tailored to Your Gathering
+                      </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                      {[
+                        { title: 'Wedding & Reception Hire', description: 'Tablescape linens, ceremonial arches, backdrops, fine glassware, and tableware for formal celebrations.' },
+                        { title: 'Private & Milestone Gatherings', description: 'Refined dinnerware, runners, and silver candle holders for intimate dinners and family occasions.' },
+                        { title: 'Architectural & Décor Styling', description: 'Backdrops, arches, plinth points, and cake stands suited to private and corporate events.' },
+                        { title: 'Flexible Drop-Off, Collection & Delivery', description: 'Free drop-off and collection options alongside optional delivery to or from your venue.' }
+                      ].map((srv, idx) => (
+                        <div key={idx} className="sage-tint-card border border-sand rounded-2xl p-6 sm:p-7 space-y-3 shadow-subtle ui-interactive hover:border-terracotta/50">
+                          <span className="font-serif text-2xl italic text-taupe">
+                            0<AnimatedNumber value={idx + 1} />
+                          </span>
+                          <h3 className="font-serif text-2xl font-medium text-espresso">{srv.title}</h3>
+                          <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">{srv.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+
+                <section id="rental-collection" className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-b border-sand/60">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div className="space-y-3 max-w-2xl">
+                      <p className="text-xs uppercase tracking-[0.28em] text-taupe">The Collection</p>
+                      <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                        Rental Catalogue
+                      </h2>
+                      <p className="text-sm text-charcoal/80">
+                        Choose an event date ({todaySA} or later in South Africa time), select quantities and special instructions, and add items to your order.
+                      </p>
+                    </div>
+
+                    <div className="bg-oatmeal/60 border border-sand rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                      <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-espresso font-medium">
+                        <IconCalendar />
+                        <span>Event Date:</span>
+                      </div>
+                      <input
+                        type="date"
+                        min={todaySA}
+                        value={selectedEventDate}
+                        onChange={(e) => handleEventDateSelection(e.target.value)}
+                        className="px-3.5 py-2 rounded-xl bg-ivory border border-sand text-xs text-espresso font-medium focus:outline-none focus:border-espresso"
+                      />
+                    </div>
+                  </div>
+
+                  {dateNotice && (
+                    <div className="mb-6 p-3.5 rounded-2xl bg-oatmeal border border-espresso text-xs text-espresso animate-fade-up">
+                      {dateNotice}
+                    </div>
+                  )}
+
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+                    <div className="flex flex-wrap gap-2">
+                      {categories.map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() => setActiveCategory(cat)}
+                          className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider ui-interactive border ${
+                            activeCategory === cat
+                              ? 'bg-espresso text-ivory border-espresso'
+                              : 'bg-oatmeal/40 text-charcoal border-sand hover:border-taupe'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="relative w-full md:w-72">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-taupe">
+                        <IconSearch />
+                      </span>
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search rental items..."
+                        className="w-full pl-10 pr-4 py-2.5 rounded-full bg-oatmeal/40 border border-sand text-xs focus:outline-none focus:border-espresso"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {filteredProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        runnerColours={runnerColours}
+                        availableStock={calculateDateAvailableStock(product, selectedEventDate)}
+                        selectedEventDate={selectedEventDate}
+                        currencySymbol="R"
+                        onAddToOrder={handleAddToOrder}
+                      />
+                    ))}
+                  </div>
+
+                  {totalCartCount > 0 && (
+                    <div className="mt-12 p-5 sm:p-6 rounded-3xl bg-espresso text-ivory flex flex-col sm:flex-row items-center justify-between gap-4 shadow-editorial animate-fade-up">
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-sand">
+                          <AnimatedNumber value={totalCartCount} /> {totalCartCount === 1 ? 'Item' : 'Items'} Selected
+                        </p>
+                        <p className="font-serif text-2xl">
+                          Ready to send your order via WhatsApp?
+                        </p>
+                      </div>
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => setIsBagOpen(true)}
+                          className="px-5 py-3 rounded-full border border-sand text-xs uppercase tracking-widest hover:bg-ivory/10 ui-interactive"
+                        >
+                          Review Bag
+                        </button>
+                        <button
+                          onClick={() => navigateTo('checkout')}
+                          className="px-6 py-3 rounded-full bg-ivory text-espresso text-xs uppercase tracking-widest font-medium hover:bg-oatmeal ui-interactive"
+                        >
+                          Proceed to Checkout
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </section>
+
+                <section id="whatsapp-enquiries" className="terracotta-tint-card border-t border-sand py-16 sm:py-20">
+                  <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+                    <p className="text-xs uppercase tracking-[0.28em] text-taupe">Direct Enquiries</p>
+                    <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+                      Questions Before Placing Your Order?
+                    </h2>
+                    <p className="text-sm text-charcoal/80 max-w-xl mx-auto leading-relaxed">
+                      Message A&T — Hiring Services directly on any of our three WhatsApp numbers or call us using our enquiry line below.
+                    </p>
+                    <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                      <a
+                        href={wa1Href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-terracotta text-ivory text-xs uppercase tracking-[0.18em] font-medium hover:bg-espresso ui-interactive shadow-subtle"
+                      >
+                        WhatsApp 1: {whatsappNumbers[0].number}
+                      </a>
+                      <a
+                        href={wa2Href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
+                      >
+                        WhatsApp 2: {whatsappNumbers[1].number}
+                      </a>
+                      <a
+                        href={wa3Href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
+                      >
+                        WhatsApp 3: {whatsappNumbers[2].number}
+                      </a>
+                      <a
+                        href={toTelHref(cms.callPhoneNumber || whatsappNumbers[0].number)}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ivory border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-oatmeal ui-interactive"
+                      >
+                        <IconPhone />
+                        Call {cms.callPhoneNumber || whatsappNumbers[0].number}
+                      </a>
+                    </div>
+                  </div>
+                </section>
+              </>
+            )}
+          </main>
+
+          <footer id="contact" className="bg-espresso text-ivory">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-sand/20">
+              <div className="md:col-span-5 space-y-4">
+                <h2 className="font-serif text-3xl sm:text-4xl font-medium">A&T — Hiring Services</h2>
+                <p className="font-serif italic text-xl text-sand">“{cms.slogan}”</p>
+                <p className="text-xs text-oatmeal/80 leading-relaxed max-w-sm">
+                  Refined event rentals crafted for warm minimalism and effortless hosting.
+                </p>
+              </div>
+
+              <div className="md:col-span-4 space-y-2.5 text-xs">
+                <p className="uppercase tracking-[0.25em] text-sand font-semibold">WhatsApp Enquiries & Contact</p>
+                <p>
+                  WhatsApp 1:{' '}
+                  <a href={wa1Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
+                    {whatsappNumbers[0].number}
+                  </a>
+                </p>
+                <p>
+                  WhatsApp 2:{' '}
+                  <a href={wa2Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
+                    {whatsappNumbers[1].number}
+                  </a>
+                </p>
+                <p>
+                  WhatsApp 3:{' '}
+                  <a href={wa3Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
+                    {whatsappNumbers[2].number}
+                  </a>
+                </p>
+                <p>
+                  Direct Call:{' '}
+                  <a href={toTelHref(cms.callPhoneNumber || whatsappNumbers[0].number)} className="underline hover:text-sand">
+                    {cms.callPhoneNumber || whatsappNumbers[0].number}
+                  </a>
+                </p>
+                <p>Email: {cms.contactEmail}</p>
+                <p>Area: {cms.contactLocation}</p>
+              </div>
+
+              <div className="md:col-span-3 space-y-2.5 text-xs">
+                <p className="uppercase tracking-[0.25em] text-sand font-semibold">Navigation</p>
+                <div className="flex flex-col items-start space-y-2">
+                  <button onClick={() => navigateTo('home')} className="hover:text-sand ui-interactive">Home</button>
+                  <button onClick={() => navigateTo('home', 'rental-collection')} className="hover:text-sand ui-interactive">Rental Collection</button>
+                  <button onClick={() => navigateTo('quote')} className="hover:text-sand ui-interactive">Request a Quote</button>
+                  <button onClick={() => navigateTo('checkout')} className="hover:text-sand ui-interactive">Checkout</button>
+                </div>
+              </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-sand/80">
+              <p>© {new Date().getFullYear()} A&T — Hiring Services. All rights reserved.</p>
+              <p>Warm Minimalism · Editorial Event Hire</p>
+            </div>
+          </footer>
+
+          <OrderBagDrawer
+            isOpen={isBagOpen}
+            onClose={() => setIsBagOpen(false)}
+            cart={cart}
+            products={products}
+            selectedEventDate={selectedEventDate}
+            deliverySettings={deliverySettings}
+            currencySymbol="R"
+            onUpdateQty={handleUpdateCartQty}
+            onRemoveItem={handleRemoveCartItem}
+            onProceedToCheckout={() => navigateTo('checkout')}
+            onBrowseCatalogue={() => navigateTo('home', 'rental-collection')}
+          />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>  </script>
+</body>
+</html>
