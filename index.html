@@ -1377,8 +1377,9 @@
                   {[
                     { value: 'Drop-off (Free)', label: 'Drop-off — Free', detail: 'No delivery fee' },
                     { value: 'Collection (Free)', label: 'Collection — Free', detail: 'No collection fee' },
-                    { value: 'Delivery to Venue', label: `Delivery to the venue (+${formatCurrency(deliveryToFee, currencySymbol)})`, detail: 'Additional delivery charge' },
-                    { value: 'Delivery from Venue', label: `Delivery from the venue (+${formatCurrency(deliveryFromFee, currencySymbol)})`, detail: 'Additional return service charge' }
+                   
+{ value: 'Delivery to Venue', label: 'Delivery to the venue', detail: 'Additional delivery charge' },
+{ value: 'Delivery from Venue', label: 'Delivery from the venue', detail: 'Additional return service charge' }
                   ].map((opt) => (
                     <button
                       key={opt.value}
