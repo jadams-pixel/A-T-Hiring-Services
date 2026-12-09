@@ -364,9 +364,9 @@
       });
 
       lines.push(``);
-      lines.push(`Items Subtotal: ${formatCurrency(itemsSubtotal, currencySymbol)}${hasUnpriced ? ' + TBD' : ''}`);
+      lines.push(`Items Subtotal: ${formatCurrency(itemsSubtotal, currencySymbol)}${hasUnpriced ? ' + Delivery fee' : ''}`);
       lines.push(`Delivery/Logistics Fee: ${deliveryFee > 0 ? formatCurrency(deliveryFee, currencySymbol) : 'Free'}`);
-      lines.push(`*Estimated Total: ${formatCurrency(estimatedTotal, currencySymbol)}${hasUnpriced ? ' + TBD' : ''}*`);
+      lines.push(`*Estimated Total: ${formatCurrency(estimatedTotal, currencySymbol)}${hasUnpriced ? ' + Delivery fee' : ''}*`);
       lines.push(`_(Estimate only — subject to availability & confirmation by A&T Hiring Services)_`);
 
       if (notes && notes.trim()) {
