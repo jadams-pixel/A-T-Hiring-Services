@@ -3,7 +3,7 @@
    cross-origin restrictions with ordinary browser fetch requests. */
 (function () {
   function endpoint() {
-    return (window.AT_CONFIG && window.AT_CONFIG.GOOGLE_APPS_SCRIPT_URL || "").trim();
+    return (window.AT_CONFIG && window.AT_CONFIG.GOOGLE_APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbwye0hHMhSVyCw9NmM0sMu1nHYEtAswkdtQYQyvmGws_X6waYld37xxrb9WHy2J87xn/exec").trim();
   }
   function isConfigured() {
     return /^https:\/\/script\.google\.com\/macros\/s\//.test(endpoint());
