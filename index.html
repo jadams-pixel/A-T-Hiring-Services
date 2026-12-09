@@ -39,6 +39,49 @@
     };
   </script>
 
+  <!-- Load the public Apps Script endpoint from the separate config.js file. -->
+  <script src="./config.js"></script>
+  <script>
+    // Read-only Google Sheets bridge used by the catalogue loader below.
+    window.ATGoogleSheets = {
+      isConfigured() {
+        return Boolean(
+          window.AT_CONFIG &&
+          typeof window.AT_CONFIG.GOOGLE_APPS_SCRIPT_URL === 'string' &&
+          /^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/.+\\/exec(?:[?#].*)?$/.test(
+            window.AT_CONFIG.GOOGLE_APPS_SCRIPT_URL.trim()
+          )
+        );
+      },
+      async loadProducts() {
+        if (!this.isConfigured()) {
+          throw new Error('Google Apps Script URL is missing or invalid in config.js.');
+        }
+
+        const endpoint = window.AT_CONFIG.GOOGLE_APPS_SCRIPT_URL.trim();
+        const response = await fetch(endpoint, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error(`Google Sheets request failed (HTTP ${response.status}).`);
+        }
+
+        const payload = await response.json();
+        if (Array.isArray(payload)) return payload;
+        if (payload && Array.isArray(payload.products)) return payload.products;
+        if (payload && Array.isArray(payload.rows)) return payload.rows;
+        if (payload && Array.isArray(payload.data)) return payload.data;
+        if (payload && payload.success === false) {
+          throw new Error(payload.error || 'The Apps Script endpoint returned an error.');
+        }
+        throw new Error('Unexpected Apps Script response: expected an array of products.');
+      }
+    };
+  </script>
+
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
