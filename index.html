@@ -269,13 +269,13 @@ isConfigured() {
       aboutParagraph1: 'At A&T — Hiring Services, we believe the atmosphere of a celebration lives in its tactile details—the gentle drape of pressed linen, the clarity of fine glassware catching candlelight, and the quiet harmony of a thoughtfully composed table. Built on family values and an appreciation for warm minimalism, we bring personal care and effortless hospitality to every event. Our curated rental collection equips hosts, planners, and couples with refined essentials designed to elevate your gathering without visual clutter.',
       aboutParagraph2: 'Every piece is carefully inspected and prepared before your event so you can focus on hosting with ease.',
       aboutImage: './product-images/event-landscape.jpg',
-      orderingGuidanceMessage: 'Thank you for choosing A&T — Hiring Services. Please review your selected items, quantities, event date, and special instructions carefully. Choose one of our three designated WhatsApp numbers at checkout—your complete order or quote summary will be generated automatically and opened in WhatsApp for you to review and press Send.',
+      orderingGuidanceMessage: 'Thank you for choosing A&T — Hiring Services. Please review your selected items, quantities, event date, and special instructions carefully. Choose WhatsApp Number 1 or WhatsApp Number 2 at checkout—your complete order or quote summary will be generated automatically and opened in WhatsApp for you to review and press Send.',
       whatsappNumber1: '078 553 0459',
-      whatsappNumber2: '067 653 1067',
-      whatsappNumber3: '081 498 9310',
+      whatsappNumber2: '081 498 9310',
+      whatsappNumber3: '078 553 0459',
       callPhoneNumber: '078 553 0459',
       contactEmail: 'bookings@athiringservices.co.za',
-      contactLocation: 'South Africa, Cape Town, Durbanville'
+      contactLocation: 'Cape Town & Surrounds, South Africa'
     };
 
     const INITIAL_DELIVERY_SETTINGS = {
@@ -631,26 +631,35 @@ isConfigured() {
           <p className="text-xs text-taupe">
             Your complete message will open in WhatsApp for the number you select so you can review and press Send.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            {numbers.map((numObj) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {numbers.slice(0, 2).map((numObj, index) => {
               const active = selectedId === numObj.id;
               return (
                 <button
                   key={numObj.id}
                   type="button"
                   onClick={() => onSelect(numObj.id)}
-                  className={`p-3.5 rounded-2xl border text-left ui-interactive ${
+                  aria-pressed={active}
+                  className={`p-4 rounded-2xl border-2 text-left ui-interactive ${
                     active
-                      ? 'bg-espresso text-ivory border-espresso shadow-subtle'
-                      : 'bg-ivory text-charcoal border-sand hover:border-taupe'
+                      ? 'bg-espresso text-ivory border-terracotta shadow-subtle'
+                      : 'bg-ivory text-charcoal border-terracotta/60 hover:border-terracotta'
                   }`}
                 >
-                  <p className="text-[10px] uppercase tracking-widest opacity-80">{numObj.label}</p>
-                  <p className="text-sm font-semibold mt-0.5">{numObj.number}</p>
+                  <p className="text-[10px] uppercase tracking-widest font-bold opacity-90">
+                    {index === 0 ? 'Primary WhatsApp' : 'Alternative WhatsApp'}
+                  </p>
+                  <p className="text-base font-bold mt-1">{numObj.label}: {numObj.number}</p>
+                  <p className="text-[10px] mt-1 opacity-80">Select this number to send your message</p>
                 </button>
               );
             })}
           </div>
+          {numbers[2] && (
+            <p className="text-[11px] text-taupe">
+              Additional contact: {numbers[2].number}
+            </p>
+          )}
         </div>
       );
     }
@@ -1608,6 +1617,7 @@ isConfigured() {
       const [preparedQuote, setPreparedQuote] = useState(null);
 
       const callNumber = cms.callPhoneNumber || whatsappNumbers[0]?.number || '078 553 0459';
+const secondCallNumber = whatsappNumbers[2]?.number || '081 498 9310';
 
       const selectedQuoteItems = useMemo(() => {
         return products
@@ -1803,13 +1813,22 @@ isConfigured() {
               </p>
             </div>
 
-            <a
-              href={toTelHref(callNumber)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal ui-interactive shrink-0 shadow-subtle"
-            >
-              <IconPhone />
-              Call {callNumber}
-            </a>
+            <div className="grid grid-cols-2 gap-3 w-full">
+              <a
+                href={toTelHref(callNumber)}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest font-medium hover:bg-charcoal ui-interactive shadow-subtle"
+              >
+                <IconPhone />
+                Call 1: {callNumber}
+              </a>
+              <a
+                href={toTelHref(secondCallNumber)}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border-2 border-terracotta text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-ivory ui-interactive"
+              >
+                <IconPhone />
+                Call 2: {secondCallNumber}
+              </a>
+            </div>
           </div>
 
           {errorMsg && (
@@ -2090,13 +2109,13 @@ isConfigured() {
                 Generate Quote & Open WhatsApp
               </button>
 
-              <a
-                href={toTelHref(callNumber)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
-              >
-                <IconPhone />
-                Call Directly ({callNumber})
-              </a>
+             <a
+  href={toTelHref(whatsappNumbers[2].number)}
+  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-terracotta text-espresso text-xs uppercase tracking-[0.18em] font-semibold hover:bg-ivory ui-interactive"
+>
+  <IconPhone />
+  Call Option 2: {whatsappNumbers[2].number}
+</a>
             </div>
           </form>
         </section>
@@ -2190,10 +2209,10 @@ if (Array.isArray(rows) && rows.length) {
           return window.AT_WHATSAPP_NUMBERS.slice(0, 3);
         }
         return [
-          { id: 'wa1', label: 'WhatsApp Line 1', number: cms.whatsappNumber1 || '078 553 0459' },
-          { id: 'wa2', label: 'WhatsApp Line 2', number: cms.whatsappNumber2 || '067 653 1067' },
-          { id: 'wa3', label: 'WhatsApp Line 3', number: cms.whatsappNumber3 || cms.whatsappNumber1 || '081 498 9310' }
-        ];
+  { id: 'wa1', label: 'WhatsApp Line 1', number: cms.whatsappNumber1 || '078 553 0459' },
+  { id: 'wa2', label: 'Additional WhatsApp', number: cms.whatsappNumber3 || '078 553 0459' },
+  { id: 'wa3', label: 'WhatsApp Number 2', number: cms.whatsappNumber2 || '081 498 9310' }
+];
       }, [cms]);
 
       const [cart, setCart] = useState(() => {
@@ -2714,50 +2733,82 @@ if (Array.isArray(rows) && rows.length) {
                   )}
                 </section>
 
-                <section id="whatsapp-enquiries" className="terracotta-tint-card border-t border-sand py-16 sm:py-20">
-                  <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
-                    <p className="text-xs uppercase tracking-[0.28em] text-taupe">Direct Enquiries</p>
-                    <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
-                      Questions Before Placing Your Order?
-                    </h2>
-                    <p className="text-sm text-charcoal/80 max-w-xl mx-auto leading-relaxed">
-                      Message A&T — Hiring Services directly on any of our three WhatsApp numbers or call us using our enquiry line below.
-                    </p>
-                    <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                      <a
-                        href={wa1Href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-terracotta text-ivory text-xs uppercase tracking-[0.18em] font-medium hover:bg-espresso ui-interactive shadow-subtle"
-                      >
-                        WhatsApp 1: {whatsappNumbers[0].number}
-                      </a>
-                      <a
-                        href={wa2Href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
-                      >
-                        WhatsApp 2: {whatsappNumbers[1].number}
-                      </a>
-                      <a
-                        href={wa3Href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
-                      >
-                        WhatsApp 3: {whatsappNumbers[2].number}
-                      </a>
-                      <a
-                        href={toTelHref(cms.callPhoneNumber || whatsappNumbers[0].number)}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ivory border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-oatmeal ui-interactive"
-                      >
-                        <IconPhone />
-                        Call {cms.callPhoneNumber || whatsappNumbers[0].number}
-                      </a>
-                    </div>
-                  </div>
-                </section>
+                
+<section id="whatsapp-enquiries" className="terracotta-tint-card border-t border-sand py-16 sm:py-20">
+  <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+
+    <p className="text-xs uppercase tracking-[0.28em] text-taupe">
+      Direct Enquiries
+    </p>
+
+    <h2 className="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+      Questions Before Placing Your Order?
+    </h2>
+
+    <p className="text-sm text-charcoal/80 max-w-xl mx-auto leading-relaxed">
+      Contact A&T — Hiring Services through either of our two WhatsApp numbers or call us directly using either of our two call options.
+    </p>
+
+    {/* WHATSAPP CONTACT BUTTONS */}
+    <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+
+      <a
+        href={wa1Href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-terracotta text-ivory text-xs uppercase tracking-[0.18em] font-medium hover:bg-espresso ui-interactive shadow-subtle"
+      >
+        WhatsApp 1: {whatsappNumbers[0].number}
+      </a>
+
+      <a
+        href="https://wa.me/27676531077"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] font-medium hover:bg-ivory ui-interactive"
+      >
+        WhatsApp 2: 067 653 1077
+      </a>
+
+    </div>
+
+    {/* DIRECT CALL BUTTONS */}
+    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+
+      <a
+        href={toTelHref(cms.callPhoneNumber || whatsappNumbers[0].number)}
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.18em] font-medium hover:bg-charcoal ui-interactive"
+      >
+        <IconPhone />
+        Call Option 1: {cms.callPhoneNumber || whatsappNumbers[0].number}
+      </a>
+
+      <a
+        href="tel:+27676531067"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-terracotta text-espresso text-xs uppercase tracking-[0.18em] font-semibold hover:bg-ivory ui-interactive"
+      >
+        <IconPhone />
+        Call Option 2: 067 653 1067
+      </a>
+
+    </div>
+
+    {/* ADDITIONAL WHATSAPP CONTACT */}
+    <p className="text-xs text-taupe pt-2">
+      Additional WhatsApp contact: {' '}
+      <a
+        href={wa3Href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-4 hover:text-espresso"
+      >
+        {whatsappNumbers[2].number}
+      </a>
+    </p>
+
+  </div>
+</section>
+
               </>
             )}
           </main>
@@ -2774,16 +2825,16 @@ if (Array.isArray(rows) && rows.length) {
 
               <div className="md:col-span-4 space-y-2.5 text-xs">
                 <p className="uppercase tracking-[0.25em] text-sand font-semibold">WhatsApp Enquiries & Contact</p>
-                <p>
-                  WhatsApp 1:{' '}
-                  <a href={wa1Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
+                <p className="font-semibold text-ivory">
+                  WhatsApp 1 (Primary):{' '}
+                  <a href={wa1Href} target="_blank" rel="noopener noreferrer" className="underline decoration-terracotta decoration-2 underline-offset-4 hover:text-sand">
                     {whatsappNumbers[0].number}
                   </a>
                 </p>
-                <p>
-                  WhatsApp 2:{' '}
-                  <a href={wa2Href} target="_blank" rel="noopener noreferrer" className="underline hover:text-sand">
-                    {whatsappNumbers[1].number}
+                <p className="font-semibold text-ivory">
+                  WhatsApp 2 (Alternative):{' '}
+                  <a href="https://wa.me/27676531077" target="_blank" rel="noopener noreferrer" className="underline decoration-terracotta decoration-2 underline-offset-4 hover:text-sand">
+                    067 653 1077
                   </a>
                 </p>
                 <p>
@@ -2793,9 +2844,15 @@ if (Array.isArray(rows) && rows.length) {
                   </a>
                 </p>
                 <p>
-                  Direct Call:{' '}
+                  Call Option 1:{' '}
                   <a href={toTelHref(cms.callPhoneNumber || whatsappNumbers[0].number)} className="underline hover:text-sand">
                     {cms.callPhoneNumber || whatsappNumbers[0].number}
+                  </a>
+                </p>
+                <p>
+                  Call Option 2:{' '}
+                  <a href="tel:+27676531067" className="underline hover:text-sand">
+                    067 653 1067
                   </a>
                 </p>
                 <p>Email: {cms.contactEmail}</p>
