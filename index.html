@@ -278,11 +278,6 @@ isConfigured() {
       contactLocation: 'Cape Town & Surrounds, South Africa'
     };
 
-    const INITIAL_DELIVERY_SETTINGS = {
-      deliveryToVenueFee: 0,
-      deliveryFromVenueFee: 0
-    };
-
     function getSouthAfricaTodayISO() {
       return new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Africa/Johannesburg',
@@ -399,7 +394,6 @@ isConfigured() {
       notes,
       items,
       itemsSubtotal,
-      deliveryFee,
       estimatedTotal,
       hasUnpriced,
       currencySymbol = 'R'
@@ -418,7 +412,7 @@ isConfigured() {
         `Location: ${venueName ? venueName + ', ' : ''}${suburb}, ${cityOrTown}`,
         ...(companyName ? [`Company/Business: ${companyName}`] : []),
         ...(venueDetails ? [`Venue/Access Notes: ${venueDetails}`] : []),
-        `Logistics: ${fulfilmentMethod}`,
+        `Collection Preference: ${fulfilmentMethod}`,
         ``,
         `*Selected Items & Quantities*`
       ];
@@ -436,9 +430,8 @@ isConfigured() {
       });
 
       lines.push(``);
-      lines.push(`Items Subtotal: ${formatCurrency(itemsSubtotal, currencySymbol)}${hasUnpriced ? ' + Delivery fee' : ''}`);
-      lines.push(`Delivery/Logistics Fee: ${deliveryFee > 0 ? formatCurrency(deliveryFee, currencySymbol) : 'Free'}`);
-      lines.push(`*Estimated Total: ${formatCurrency(estimatedTotal, currencySymbol)}${hasUnpriced ? ' + Delivery fee' : ''}*`);
+      lines.push(`Items Subtotal: ${formatCurrency(itemsSubtotal, currencySymbol)}`);
+      lines.push(`*Estimated Total: ${formatCurrency(estimatedTotal, currencySymbol)}${hasUnpriced ? ' + TBD' : ''}*`);
       lines.push(`_(Estimate only — subject to availability & confirmation by A&T Hiring Services)_`);
 
       if (notes && notes.trim()) {
@@ -885,7 +878,6 @@ isConfigured() {
       cart,
       products,
       selectedEventDate,
-      deliverySettings,
       currencySymbol,
       onUpdateQty,
       onRemoveItem,
@@ -909,8 +901,6 @@ isConfigured() {
 
       if (!isOpen) return null;
 
-      const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
-      const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
 
       return (
         <div className="fixed inset-0 z-50 flex justify-end bg-charcoal/50 backdrop-blur-xs">
@@ -1038,21 +1028,7 @@ isConfigured() {
                           decimals={2}
                           prefix={`${currencySymbol} `}
                         />
-                        {hasUnpriced ? ' + Delivery fee' : ''}
-                      </span>
-                    </div>
-
-                    <div className="flex justify-between text-taupe text-[11px]">
-                      <span>Drop-off & Collection (Free options):</span>
-                      <span>Free</span>
-                    </div>
-
-                    <div className="flex justify-between text-taupe text-[11px]">
-                      <span>Delivery to Venue / Delivery from Venue:</span>
-                      <span>
-                        {deliveryToFee > 0 || deliveryFromFee > 0
-                          ? `To: ${formatCurrency(deliveryToFee, currencySymbol)} / From: ${formatCurrency(deliveryFromFee, currencySymbol)}`
-                          : 'Selected at checkout'}
+                        {hasUnpriced ? ' + TBD' : ''}
                       </span>
                     </div>
 
@@ -1066,7 +1042,7 @@ isConfigured() {
                           decimals={2}
                           prefix={`${currencySymbol} `}
                         />
-                        {hasUnpriced ? ' + Delivery fee' : ''}
+                        {hasUnpriced ? ' + TBD' : ''}
                       </span>
                     </div>
 
@@ -1099,7 +1075,6 @@ isConfigured() {
       products,
       selectedEventDate,
       setSelectedEventDate,
-      deliverySettings,
       cms,
       whatsappNumbers,
       currencySymbol = 'R',
@@ -1134,14 +1109,6 @@ isConfigured() {
         }
       }, [selectedEventDate]);
 
-      const deliveryToFee = Number(deliverySettings.deliveryToVenueFee || 0);
-      const deliveryFromFee = Number(deliverySettings.deliveryFromVenueFee || 0);
-
-      const selectedDeliveryFee = useMemo(() => {
-        if (form.fulfilmentMethod === 'Delivery to Venue') return deliveryToFee;
-        if (form.fulfilmentMethod === 'Delivery from Venue') return deliveryFromFee;
-        return 0;
-      }, [form.fulfilmentMethod, deliveryToFee, deliveryFromFee]);
 
       const { itemsSubtotal, hasUnpriced } = useMemo(() => {
         let sum = 0;
@@ -1158,7 +1125,7 @@ isConfigured() {
         return { itemsSubtotal: sum, hasUnpriced: unpriced };
       }, [cart, products]);
 
-      const estimatedTotal = itemsSubtotal + selectedDeliveryFee;
+      const estimatedTotal = itemsSubtotal;
 
       const handleGenerateWhatsAppOrder = (e) => {
         e.preventDefault();
@@ -1223,7 +1190,6 @@ isConfigured() {
           notes: form.notes.trim(),
           items: snapshottedItems,
           itemsSubtotal,
-          deliveryFee: selectedDeliveryFee,
           estimatedTotal,
           hasUnpriced,
           currencySymbol
@@ -1479,15 +1445,13 @@ isConfigured() {
 
               <div className="space-y-2 pt-2 border-t border-sand">
                 <label className="block text-xs uppercase tracking-wider text-taupe">
-                  Delivery, Drop-Off & Collection Options *
+                  Drop-Off & Collection Options *
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {[
-                    { value: 'Drop-off (Free)', label: 'Drop-off — Free', detail: 'No delivery fee' },
+                    { value: 'Drop-off (Free)', label: 'Drop-off — Free', detail: 'No charge' },
                     { value: 'Collection (Free)', label: 'Collection — Free', detail: 'No collection fee' },
                    
-{ value: 'Delivery to Venue', label: 'Delivery to the venue', detail: 'Additional delivery charge' },
-{ value: 'Delivery from Venue', label: 'Delivery from the venue', detail: 'Additional return service charge' }
                   ].map((opt) => (
                     <button
                       key={opt.value}
@@ -1522,7 +1486,7 @@ isConfigured() {
                   rows="3"
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  placeholder="Include setup instructions, delivery times, colour notes, or special requests..."
+                  placeholder="Include setup instructions, timing, colour notes, or special requests..."
                   className="w-full px-4 py-3 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:border-espresso"
                 ></textarea>
               </div>
@@ -1572,10 +1536,6 @@ isConfigured() {
                   <span>Items Subtotal:</span>
                   <span><AnimatedNumber value={itemsSubtotal} decimals={2} prefix={`${currencySymbol} `} /></span>
                 </div>
-                <div className="flex justify-between text-charcoal/80">
-                  <span>{form.fulfilmentMethod}:</span>
-                  <span>{selectedDeliveryFee > 0 ? formatCurrency(selectedDeliveryFee, currencySymbol) : 'Free'}</span>
-                </div>
                 <div className="flex justify-between items-baseline pt-2 border-t border-sand">
                   <span className="text-xs uppercase tracking-wider text-taupe">Estimated Total</span>
                   <span className="font-serif text-3xl font-semibold text-espresso">
@@ -1589,6 +1549,7 @@ isConfigured() {
               </div>
             </aside>
           </div>
+          <p className="mt-6 text-[11px] text-taupe leading-relaxed">Please confirm the final price with the business. Prices may be subject to additional fees, and a deposit may be required at the business's discretion.</p>
         </section>
       );
     }
@@ -2202,7 +2163,6 @@ if (Array.isArray(rows) && rows.length) {
         return () => { active = false; window.clearInterval(refreshId); };
       }, []);
       const [cms] = useState(INITIAL_CMS);
-      const [deliverySettings] = useState(INITIAL_DELIVERY_SETTINGS);
 
       const whatsappNumbers = useMemo(() => {
         if (Array.isArray(window.AT_WHATSAPP_NUMBERS) && window.AT_WHATSAPP_NUMBERS.length >= 3) {
@@ -2462,7 +2422,6 @@ if (Array.isArray(rows) && rows.length) {
                 products={products}
                 selectedEventDate={selectedEventDate}
                 setSelectedEventDate={handleEventDateSelection}
-                deliverySettings={deliverySettings}
                 cms={cms}
                 whatsappNumbers={whatsappNumbers}
                 currencySymbol="R"
@@ -2613,7 +2572,7 @@ if (Array.isArray(rows) && rows.length) {
                         { title: 'Wedding & Reception Hire', description: 'Tablescape linens, ceremonial arches, backdrops, fine glassware, and tableware for formal celebrations.' },
                         { title: 'Private & Milestone Gatherings', description: 'Refined dinnerware, runners, and silver candle holders for intimate dinners and family occasions.' },
                         { title: 'Architectural & Décor Styling', description: 'Backdrops, arches, plinth points, and cake stands suited to private and corporate events.' },
-                        { title: 'Flexible Drop-Off, Collection & Delivery', description: 'Free drop-off and collection options alongside optional delivery to or from your venue.' }
+                        { title: 'Flexible Drop-Off & Collection', description: 'Flexible drop-off and collection options for your event items.' }
                       ].map((srv, idx) => (
                         <div key={idx} className="sage-tint-card border border-sand rounded-2xl p-6 sm:p-7 space-y-3 shadow-subtle ui-interactive hover:border-terracotta/50">
                           <span className="font-serif text-2xl italic text-taupe">
@@ -2882,7 +2841,6 @@ if (Array.isArray(rows) && rows.length) {
             cart={cart}
             products={products}
             selectedEventDate={selectedEventDate}
-            deliverySettings={deliverySettings}
             currencySymbol="R"
             onUpdateQty={handleUpdateCartQty}
             onRemoveItem={handleRemoveCartItem}
